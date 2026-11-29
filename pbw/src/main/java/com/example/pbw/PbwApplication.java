@@ -5,9 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class PbwApplication {
-
-	public static void main(String[] args) {
-		SpringApplication.run(PbwApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(PbwApplication.class, args);
+    }
 }
