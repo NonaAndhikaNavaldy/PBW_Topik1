@@ -1,58 +1,275 @@
 <!DOCTYPE html>
-<html lang="id">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Buat Akun Bingkai Sunyi</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    </head>
-    <body>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat akun Bingkai Sunyi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        <header class="navbar">
-            <a href="#" class="navbar-brand">Bingkai Sunyi</a>
-        </header>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #111827;
+      color: #111827;
+    }
 
-        <main class="main-container">
-            <div class="auth-wrapper">
+    /* Header / Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background-color: #111827;
+      padding: 14px 10%;
+      width: 100%;
+      z-index: 10;
+    }
 
-            <div class="login-card">
-                <div class="brand-label">BINGKAI SUNYI</div>
-                <h1 class="login-title">Buat Akun Bingkai Sunyi</h1>
+    .navbar-brand {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
 
-                <form action="#" method="POST">
-                    <div class="input-group">
-                        <label for="email">Alamat Email</label>
-                        <input type="text" id="email" name="email" placeholder="Masukkan Email" required>
-                    </div>
+    /* Main Background Area */
+    .main-container {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      background-image: 
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.08) 0%, rgba(17, 24, 39, 0.35) 100%),
+        url('../image/Jakarta.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    
+    /* Wrapper untuk Card */
+    .auth-wrapper {
+      width: 100%;
+      max-width: 320px;
+      z-index: 2;
+    }
 
-                    <div class="input-group">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" name="username" placeholder="Masukkan Username" required>
-                    </div>
+    /* Card Register */
+    .auth-card {
+      background-color: #ffffff;
+      border-radius: 4px;
+      padding: 36px 32px 32px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
 
-                    <div class="input-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" placeholder="Masukkan Password" required>
-                    </div>
-                    <p class="helper-text">Gunakan minimal 8 karakter</p>
+    .brand-label {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
 
-                    <div class="input-group">
-                        <label for="confirm_password">Konfirmasi Password</label>
-                        <input type="password" id="confirm_password" name="confirm_password" placeholder="Masukkan ulang password" minlength="8" required>
-                    </div>
+    .auth-title {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 500;
+      color: #111827;
+      margin-bottom: 24px;
+    }
 
-                    <button type="submit" class="btn-submit">Daftar Akun</button>
-                </form>
+    /* Input Box dengan Label di Dalam */
+    .input-group {
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      background-color: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
 
-                <p class="switch-auth-text">
-                    Sudah punya akun? <a href="Login.html">Masuk</a>
-                </p>
-            </div>
+    .input-group.has-helper {
+      margin-bottom: 6px;
+    }
 
-            <div class="photo-credit">
+    .input-group:focus-within {
+      border-color: #374c63;
+      box-shadow: 0 0 0 1px #374c63;
+    }
 
-            </div>
-        </main>
-    </body>
+    .input-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+
+    .input-group input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #111827;
+      background: transparent;
+    }
+
+    /* Teks Bantuan di Bawah Input Password */
+    .helper-text {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 14px;
+    }
+
+    /* Tombol Daftar */
+    .btn-submit {
+      width: 100%;
+      background-color: #374c63;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #2b3c4f;
+    }
+
+    /* Teks Masuk */
+    .switch-auth-text {
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 16px;
+    }
+
+    .switch-auth-text a {
+      color: #5B91A3;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .switch-auth-text a:hover {
+      text-decoration: underline;
+      color: #374c63;
+    }
+
+    /* Pesan Validasi Error */
+    .validation-box {
+      margin-top: 20px;
+    }
+
+    .validation-message {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #dc2626;
+      text-align: center;
+    }
+
+    /* Kredit Foto di Pojok Kanan Bawah */
+    .photo-credit {
+      position: absolute;
+      bottom: 14px;
+      right: 24px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 16px 24px;
+      }
+      .auth-card {
+        padding: 28px 24px;
+      }
+      .photo-credit {
+        position: static;
+        margin-top: 32px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <a th:href="@{/}" class="navbar-brand">Bingkai Sunyi</a>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="main-container">
+    <div class="auth-wrapper">
+      
+      <!-- Kotak Form Register -->
+      <div class="auth-card">
+        <div class="brand-label">BINGKAI SUNYI</div>
+        <h1 class="auth-title">Buat akun Bingkai Sunyi</h1>
+
+        <form th:action="@{/register}" th:object="${pengguna}" method="POST">
+          <div class="input-group">
+            <label for="nama">Nama lengkap</label>
+            <input type="text" id="nama" th:field="*{nama}" placeholder="Masukkan nama lengkap" required>
+          </div>
+
+          <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" th:field="*{username}" placeholder="Pilih username" required>
+          </div>
+
+          <div class="input-group has-helper">
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" placeholder="Masukkan password" minlength="8" required>
+          </div>
+          <p class="helper-text">Gunakan minimal 8 karakter.</p>
+
+          <div class="input-group">
+            <label for="confirm_password">Konfirmasi password</label>
+            <input type="password" id="confirm_password" th:field="*{confirm_password}" placeholder="Ulangi password" minlength="8" required>
+          </div>
+
+          <button type="submit" class="btn-submit">Daftar</button>
+        </form>
+
+        <p class="switch-auth-text">
+          Sudah punya akun? <a th:href="@{/login}">Masuk di sini.</a>
+        </p>
+
+        <!-- Muncul hanya jika ada error validasi atau gagal daftar -->
+        <div class="validation-box" th:if="${error != null or #fields.hasErrors('${pengguna.*}')}">
+          <div class="validation-message" th:if="${error}" th:text="${error}"></div>
+          <div class="validation-message" th:each="err : ${#fields.errors('${pengguna.*}')}" th:text="${err}"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kredit Fotografer -->
+    <div class="photo-credit">
+      Jakarta · @novalaulia13
+    </div>
+  </main>
+
+</body>
+</html>
