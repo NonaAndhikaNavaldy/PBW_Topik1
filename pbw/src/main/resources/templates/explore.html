@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="explore.css">
+    <title>Bingkai Sunyi — Explore</title>
 </head>
 
 <body>
@@ -19,15 +20,17 @@
 
     <main>
         <h1>Jelajahi</h1>
-        <a href="exoplore.html? tag=senja">#senja</a>
-        <select name="sort">
-            <option value="terbaru">
-                Terbaru
-            </option>
-            <option value="terlama">
-                Terlama
-            </option>
-        </select>
+        <a href="explore.html? tag=senja">#senja</a>
+        <form action="explore.html" method="get">
+            <select name="sort">
+                <option value="terbaru">
+                    Terbaru
+                </option>
+                <option value="terlama">
+                    Terlama
+                </option>
+            </select>
+        </form>
 
         <div class="grid-galeri">
             <div class="kartu-foto">
@@ -56,14 +59,14 @@
             </div>
         </div>
         <nav aria-label="Navigasi halaman galeri">
-            <a href="explore.html? page=1">1</a>
-            <a href="explore.html? page=2">2</a>
+            <a href="explore.html?page=1">1</a>
+            <a href="explore.html?page=2">2</a>
 
         </nav>
     </main>
 
     <footer>
-
+        <p>&copy; 2026 Bingkai Sunyi</p>
     </footer>
 </body>
 
