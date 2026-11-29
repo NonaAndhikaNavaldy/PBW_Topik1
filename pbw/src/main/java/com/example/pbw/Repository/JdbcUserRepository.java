@@ -1,0 +1,41 @@
+package com.example.pbw.Repository;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import com.example.pbw.Model.User;
+
+@Repository
+public class JdbcUserRepository implements UserRepository {
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    @Override
+    public void save(User user) throws Exception {
+        String sql = "INSERT INTO users (username, password, name, role) VALUES (?, ?, ?, ?)";
+        jdbcTemplate.update(sql, user.getUsername(), user.getPassword(), user.getName(), user.getRole());
+    }
+
+    @Override
+    public Optional<User> findByUsername(String username) {
+        String sql = "SELECT * FROM users WHERE username = ?";
+        List<User> results = jdbcTemplate.query(sql, this::mapRowToUser, username);
+        return results.isEmpty() ? Optional.empty() : Optional.of(results.get(0));
+    }
+
+    private User mapRowToUser(ResultSet rs, int rowNum) throws SQLException {
+        return new User(
+            rs.getString("username"),
+            rs.getString("password"),
+            rs.getString("name"),
+            rs.getString("role")
+        );
+    }
+}
