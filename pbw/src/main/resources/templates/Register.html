@@ -50,9 +50,6 @@
       align-items: center;
       justify-content: center;
       padding: 16px 20px;
-      background-image: 
-        linear-gradient(to bottom, rgba(17, 24, 39, 0.08) 0%, rgba(17, 24, 39, 0.35) 100%),
-        url('../image/Jakarta.png');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -220,7 +217,7 @@
   </header>
 
   <!-- Konten Utama -->
-  <main class="main-container">
+  <main class="main-container" th:style="'background-image: linear-gradient(to bottom, rgba(17, 24, 39, 0.08) 0%, rgba(17, 24, 39, 0.35) 100%), url(' + @{/image/Jakarta.png} + ');'">
     <div class="auth-wrapper">
       
       <!-- Kotak Form Register -->
@@ -231,7 +228,7 @@
         <form th:action="@{/register}" th:object="${pengguna}" method="POST">
           <div class="input-group">
             <label for="nama">Nama lengkap</label>
-            <input type="text" id="nama" th:field="*{nama}" placeholder="Masukkan nama lengkap" required>
+            <input type="text" id="nama" th:field="*{name}" placeholder="Masukkan nama lengkap" required>
           </div>
 
           <div class="input-group">
@@ -246,8 +243,8 @@
           <p class="helper-text">Gunakan minimal 8 karakter.</p>
 
           <div class="input-group">
-            <label for="confirm_password">Konfirmasi password</label>
-            <input type="password" id="confirm_password" th:field="*{confirm_password}" placeholder="Ulangi password" minlength="8" required>
+            <label for="confirmPassword">Konfirmasi password</label>
+            <input type="password" id="confirmpassword" th:field="*{confirmpassword}" placeholder="Ulangi password" minlength="8" required>
           </div>
 
           <button type="submit" class="btn-submit">Daftar</button>
