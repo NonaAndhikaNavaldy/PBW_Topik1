@@ -20,9 +20,6 @@ public class RegisterDto {
     @Size(min = 4, max = 50, message = "Nama harus terdiri dari 4 - 50 karakter")
     private String name;
 
-    @NotBlank(message = "Role harus dipilih")
-    private String role;
-
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
 
@@ -34,7 +31,4 @@ public class RegisterDto {
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
-
-    public String getRole() { return role; }
-    public void setRole(String role) { this.role = role; }
 }

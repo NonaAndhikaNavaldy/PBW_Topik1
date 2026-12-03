@@ -1,6 +1,7 @@
-package com.example.pbw.Model;
+package com.example.pbw.model;
 
 public class User {
+    private long idUser;
     private String username;
     private String password;
     private String name;
@@ -8,12 +9,17 @@ public class User {
 
     public User() {}
 
-    public User(String username, String password, String name, String role) {
+    public User(long idUser, String username, String password, String name, String role) {
+        this.idUser = idUser;
         this.username = username;
         this.password = password;
         this.name = name;
         this.role = role;
     }
+
+
+    public long getIdUser() { return idUser; }
+    public void setIdUser (long idUser) { this.idUser = idUser; }
 
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
