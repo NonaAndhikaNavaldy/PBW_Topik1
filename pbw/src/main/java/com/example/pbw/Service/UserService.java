@@ -1,4 +1,4 @@
-package com.example.pbw.Service;
+package com.example.pbw.service;
 
 import java.util.Optional;
 
@@ -7,8 +7,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.pbw.dto.RegisterDto;
-import com.example.pbw.Model.User;
-import com.example.pbw.Repository.UserRepository;
+import com.example.pbw.model.User;
+import com.example.pbw.repository.UserRepository;
 
 @Service
 public class UserService {
@@ -22,10 +22,10 @@ public class UserService {
     public boolean register(RegisterDto dto) {
         try {
             User user = new User(
-                dto.getUsername(),
+                0L, dto.getUsername(),
                 passwordEncoder.encode(dto.getPassword()),
                 dto.getName(),
-                dto.getRole()
+                "USER"
             );
             userRepository.save(user);
             return true;
