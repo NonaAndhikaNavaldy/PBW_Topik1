@@ -1,7 +1,8 @@
-package com.example.pbw.Repository;
+package com.example.pbw.repository;
 
 import java.util.Optional;
-import com.example.pbw.Model.User;
+
+import com.example.pbw.model.User;
 
 public interface UserRepository {
     void save(User user) throws Exception;

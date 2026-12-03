@@ -1,4 +1,4 @@
-package com.example.pbw.Repository;
+package com.example.pbw.repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.example.pbw.Model.User;
+import com.example.pbw.model.User;
 
 @Repository
 public class JdbcUserRepository implements UserRepository {
@@ -32,6 +32,7 @@ public class JdbcUserRepository implements UserRepository {
 
     private User mapRowToUser(ResultSet rs, int rowNum) throws SQLException {
         return new User(
+            rs.getLong("idUser"),
             rs.getString("username"),
             rs.getString("password"),
             rs.getString("name"),
