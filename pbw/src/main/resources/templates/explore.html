@@ -1,73 +1,173 @@
 <!DOCTYPE html>
-<html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingkai Sunyi — Jelajahi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="explore.css">
-    <title>Bingkai Sunyi — Explore</title>
+    <link rel="stylesheet" th:href="@{/css/explore.css}" href="/css/explore.css">
 </head>
 
 <body>
-    <header>
-        <a href="Beranda.html">Bingkai Sunyi</a>
-        <a href="explore.html">GALERI</a>
-        <form action="explore.html" method="get"><input type="text" name="keyword" placeholder="Cari foto"></form>
-        <a href="Login.html">MASUK</a>
-        <a href="Register.html">DAFTAR</a>
+
+    <div class="top-bar">
+        <p>Bingkai momen. Simpan cerita. &bull; Galeri bersama untuk setiap sudut pandang.</p>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <a th:href="@{/}" href="/" class="brand">Bingkai Sunyi</a>
+            <nav class="nav-links">
+                <a th:href="@{/explore}" href="/explore" class="active">GALERI</a>
+                <a th:href="@{/(#tentang)}" href="/#tentang">TENTANG KAMI</a>
+                <a th:href="@{/(#cara)}" href="/#cara">CARA BERBAGI</a>
+            </nav>
+        </div>
+
+        <div class="nav-right">
+            <form th:action="@{/explore}" action="/explore" method="get" class="nav-search">
+                <input type="text" name="keyword" placeholder="Cari foto">
+            </form>
+            <a th:href="@{/login}" href="/login" class="nav-login">MASUK</a>
+            <a th:href="@{/register}" href="/register" class="btn-daftar">DAFTAR</a>
+        </div>
     </header>
 
-    <main>
-        <h1>Jelajahi</h1>
-        <a href="explore.html? tag=senja">#senja</a>
-        <form action="explore.html" method="get">
-            <select name="sort">
-                <option value="terbaru">
-                    Terbaru
-                </option>
-                <option value="terlama">
-                    Terlama
-                </option>
-            </select>
-        </form>
+    <main class="explore-page">
 
-        <div class="grid-galeri">
-            <div class="kartu-foto">
-                <img src="../image/jonatan-pie-3l3RwQdHRHg-unsplash.jpg" alt="Gambar 1">
-                <p>Diantara tebing</p>
-                <span>@username</span>
-                <span>#tag</span>
+        <section class="explore-header">
+            <div class="explore-title-row">
+                <h1>Jelajahi</h1>
+                <p>Temukan cerita dan sudut pandang dari berbagai momen di sekitar.</p>
             </div>
-            <div class="kartu-foto">
-                <img src="../image/jack-anstey-XVoyX7l9ocY-unsplash.jpg" alt="Gambar 2">
-                <p>Kereta Berjalan</p>
-                <span>@username</span>
-                <span>#tag</span>
-            </div>
-            <div class="kartu-foto">
-                <img src="../image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg" alt="Gambar 3">
-                <p>Kota dipinggir laut</p>
-                <span>@username</span>
-                <span>#tag</span>
-            </div>
-            <div class="kartu-foto">
-                <img src="../image/sean-oulashin-KMn4VEeEPR8-unsplash.jpg" alt="Gambar 4">
-                <p>Pantai</p>
-                <span>@username</span>
-                <span>#tag</span>
-            </div>
-        </div>
-        <nav aria-label="Navigasi halaman galeri">
-            <a href="explore.html?page=1">1</a>
-            <a href="explore.html?page=2">2</a>
 
+            <div class="explore-controls">
+                <div class="filter-tags">
+                    <a th:href="@{/explore}" href="/explore" class="tag active">Semua</a>
+                    <a th:href="@{/explore(tag='senja')}" href="/explore?tag=senja" class="tag">#senja</a>
+                    <a th:href="@{/explore(tag='kopi')}" href="/explore?tag=kopi" class="tag">#kopi</a>
+                    <a th:href="@{/explore(tag='kota')}" href="/explore?tag=kota" class="tag">#kota</a>
+                    <a th:href="@{/explore(tag='alam')}" href="/explore?tag=alam" class="tag">#alam</a>
+                    <a th:href="@{/explore(tag='sunyi')}" href="/explore?tag=sunyi" class="tag">#sunyi</a>
+                </div>
+
+                <form th:action="@{/explore}" action="/explore" method="get" class="sort-form">
+                    <label for="sort-by">Urutkan:</label>
+                    <select id="sort-by" name="sort">
+                        <option value="terbaru" selected>Terbaru</option>
+                        <option value="terlama">Terlama</option>
+                    </select>
+                </form>
+            </div>
+        </section>
+
+        <section>
+            <div class="grid-galeri">
+
+                <article class="kartu-foto">
+                    <a href="/detail-foto" class="foto-link">
+                        <img th:src="@{/image/jonatan-pie-3l3RwQdHRHg-unsplash.jpg}" src="/image/jonatan-pie-3l3RwQdHRHg-unsplash.jpg" alt="Langit senja di tepi pantai">
+                        <div class="kartu-overlay">
+                            <p class="kartu-judul">Senja di tepi laut</p>
+                            <div class="kartu-meta">
+                                <span class="kartu-author">@nadia.putri</span>
+                                <span class="kartu-tag">#senja</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="kartu-foto">
+                    <a href="/detail-foto" class="foto-link">
+                        <img th:src="@{/image/jack-anstey-XVoyX7l9ocY-unsplash.jpg}" src="/image/jack-anstey-XVoyX7l9ocY-unsplash.jpg" alt="Jeda kopi dan buku">
+                        <div class="kartu-overlay">
+                            <p class="kartu-judul">Jeda di sore hari</p>
+                            <div class="kartu-meta">
+                                <span class="kartu-author">@dimas.aditya</span>
+                                <span class="kartu-tag">#kopi</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="kartu-foto">
+                    <a href="/detail-foto" class="foto-link">
+                        <img th:src="@{/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg}" src="/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg" alt="Sudut kota di sore hari">
+                        <div class="kartu-overlay">
+                            <p class="kartu-judul">Sudut kota yang tenang</p>
+                            <div class="kartu-meta">
+                                <span class="kartu-author">@clarissa.m</span>
+                                <span class="kartu-tag">#kota</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="kartu-foto">
+                    <a href="/detail-foto" class="foto-link">
+                        <img th:src="@{/image/sean-oulashin-KMn4VEeEPR8-unsplash.jpg}" src="/image/sean-oulashin-KMn4VEeEPR8-unsplash.jpg" alt="Pantai yang tenang">
+                        <div class="kartu-overlay">
+                            <p class="kartu-judul">Angin sore dan garis horizon</p>
+                            <div class="kartu-meta">
+                                <span class="kartu-author">@salsa.ayu</span>
+                                <span class="kartu-tag">#alam</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="kartu-foto">
+                    <a href="/detail-foto" class="foto-link">
+                        <img th:src="@{/image/Train.jpg}" src="/image/Train.jpg" alt="Perjalanan kereta">
+                        <div class="kartu-overlay">
+                            <p class="kartu-judul">Kereta berjalan di kala senja</p>
+                            <div class="kartu-meta">
+                                <span class="kartu-author">@rafi.pratama</span>
+                                <span class="kartu-tag">#sunyi</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="kartu-foto">
+                    <a href="/detail-foto" class="foto-link">
+                        <img th:src="@{/image/Jakarta.png}" src="/image/Jakarta.png" alt="Suasana kota">
+                        <div class="kartu-overlay">
+                            <p class="kartu-judul">Langkah pelan di sudut kota</p>
+                            <div class="kartu-meta">
+                                <span class="kartu-author">@bagas.wicaksono</span>
+                                <span class="kartu-tag">#kota</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <nav class="pagination" aria-label="Navigasi halaman galeri">
+            <a th:href="@{/explore(page=1)}" href="/explore?page=1" class="page-btn">&laquo; Sebelumnya</a>
+            <a th:href="@{/explore(page=1)}" href="/explore?page=1" class="page-num active">1</a>
+            <a th:href="@{/explore(page=2)}" href="/explore?page=2" class="page-num">2</a>
+            <a th:href="@{/explore(page=3)}" href="/explore?page=3" class="page-num">3</a>
+            <a th:href="@{/explore(page=2)}" href="/explore?page=2" class="page-btn">Berikutnya &raquo;</a>
         </nav>
+
     </main>
 
-    <footer>
+    <footer class="footer">
         <p>&copy; 2026 Bingkai Sunyi</p>
+        <div class="footer-links">
+            <a th:href="@{/(#tentang)}" href="/#tentang">Tentang kami</a>
+            <a th:href="@{/explore}" href="/explore">Galeri</a>
+            <a th:href="@{/(#cara)}" href="/#cara">Panduan komunitas</a>
+            <a href="#">Privasi</a>
+        </div>
     </footer>
+
 </body>
 
 </html>
