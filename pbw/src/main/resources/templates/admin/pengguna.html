@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Kelola Pengguna</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/css/admin.css">
+    </head>
+
+    <body>
+
+        <nav class="navbar">
+            <div class="brand">
+                <strong>Bingkai Sunyi</strong>
+                <br>
+                <span class="badge">admin</span>
+            </div>
+
+            <div class="links">
+                <a href="/admin/pengguna" class="active">Pengguna</a>
+                <a href="/admin/tag">Tag</a>
+                <a href="/admin/statistik">Statistik</a>
+            </div>
+
+            <div class="actions">
+                <a href="/galeri">Lihat Galeri</a>
+                <a href="/logout">Keluar</a>
+            </div>
+
+        </nav>
+
+        <main class="container">
+            <header class="pageheader">
+                <h1>Kelola Pengguna</h1>
+                <p>Cari, Urutkan, atau hapus akun pengguna komunitas.</p>
+            </header>
+
+            <form action="/admin/pengguna" method="get" class="filter"> 
+                <input type="text" name="keyword" placeholder="Cari username atau nama lengkap...">
+
+                <select name="sort" id="sort-select">
+                    <option value="username_ascending">Username (A-Z)</option>
+                    <option value="username_descending">Username (Z-A)</option>
+                    <option value="nama_ascending">Nama (A-Z)</option>
+                    <option value="nama_descending">Nama (Z-A)</option>
+                </select>
+
+                <button type="submit" class="btn-primary">Cari</button>
+            </form>
+
+            <div class="wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Nama Lengkap</th>
+                            <th>Jumlah Gambar</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>nadia.putri</td>
+                            <td>Nadia Putri</td>
+                            <td>3</td>
+                            <td>
+                                <button type="button" class="btn-hapus" data-id="1" data-username="nadia.putri" data-gambar="3">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <nav class="paginasi" aria-label="Navigasi Halaman">
+                <span>Menampilkan 1-2 dari 24 Pengguna</span>
+                <div class="page-links">
+                    <a href="?page=1" class="disabled">Sebelumnya</a>
+                    <a href="?page=1" class="active">1</a>
+                    <a href="?page=2">2</a>
+                    <a href="?page=2">Berikutnya</a>
+                </div>
+            </nav>
+
+        </main>
+
+        <dialog id="modal-hapus" class="modal-box">
+            <h3>Hapus Pengguna?</h3>
+            <p id="teks-konfirmasi">Akun dan seluruh gambarnya akan dihapus permanen.</p>
+
+            <div class="modal-actions">
+                <button type="button" id="btn-batal" class="btn-secondary">Batal</button>
+
+                <form id="form-hapus" action="/admin/pengguna/hapus" method="post">
+                    <input type="hidden" name="userId" id="input-user-id">
+                    <button type="submit" class="btn-danger">YA, Hapus</button>
+
+                </form>
+            </div>
+        </dialog>
+
+        <script src="/js/admin-pengguna.js"></script>
+    </body>
+</html>

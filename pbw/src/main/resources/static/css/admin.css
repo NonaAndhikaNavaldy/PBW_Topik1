@@ -1,0 +1,172 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #0e1926;
+    line-height: 1.5;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0e1926;
+    color: #ffffff;
+    padding: 1rem 2rem;
+}
+
+.badge {
+    background: #2d475e;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+}
+
+.links, .actions {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.navbar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.navbar a.active, .navbar a:hover {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* 3. Wadah Utama & Judul */
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.pageheader { margin-bottom: 1.25rem; }
+.pageheader p { color: #64748b; font-size: 0.9rem; }
+
+
+.filter {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+input, select, button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+}
+
+.filter input { flex: 1; }
+button { cursor: pointer; border: none; font-weight: 600; }
+.btn-primary { background: #2d475e; color: #ffffff; }
+.btn-secondary { background: #e2e8f0; color: #0e1926; }
+.btn-hapus, .btn-danger { background: #fee2e2; color: #b91c1c; }
+.text-error { color: #b91c1c; font-size: 0.85rem; margin-bottom: 1rem; }
+
+/* 5. Tabel & Paginasi */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th { background: #f8fafc; font-size: 0.85rem; }
+
+.paginasi {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+}
+
+.page-links { display: flex; gap: 0.35rem; }
+.page-links a {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #0e1926;
+}
+.page-links a.active { background: #2d475e; color: #ffffff; }
+.page-links a.disabled { pointer-events: none; opacity: 0.4; }
+
+/* 6. Modal Konfirmasi */
+.modal-box {
+    margin: auto;
+    padding: 1.5rem;
+    border: none;
+    border-radius: 8px;
+    max-width: 400px;
+}
+.modal-box p { margin: 0.75rem 0 1.25rem; color: #64748b; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+/* 7. Halaman Statistik (Disesuaikan dengan class statistik.html) */
+.pageheader:has(.ringkasan-stat) {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.ringkasan-stat {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.ringkasan-stat strong {
+    color: #0e1926;
+}
+
+.stat-kartu {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.stat-katu-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.list-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.chart-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.chart-label { width: 100px; font-weight: 500; }
+.bar-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; }
+.bar-fill { height: 100%; background: #588799; border-radius: 6px; }
+.chart-value { width: 50px; text-align: right; font-weight: 600; }
+.highlight { background: #d5ece5; padding: 0.9rem; border-radius: 6px; }
