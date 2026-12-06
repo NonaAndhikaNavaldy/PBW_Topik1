@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Kelola Tag</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/css/admin.css">
+    </head>
+
+    <body>
+        <nav class="navbar">
+            <div class="brand">
+                <strong>Bingkai Sunyi</strong>
+                <br>
+                <span>admin</span>
+            </div>
+
+            <div class="links">
+                <a href="/admin/pengguna">Pengguna</a>
+                <a href="/admin/tag" class="active">Tag</a>
+                <a href="/admin/statistik">Statisktik</a>
+            </div>
+
+            <div class="actions">
+                <a href="/galeri">Lihat Galeri</a>
+                <a href="/logout">Keluar</a>
+            </div>
+        </nav>
+
+        <main class="container">
+            <header class="pageheader">
+                <h1>Kelola Tag</h1>
+                <p>Tambah tag baru yang unik, cari, atau hapus tag yang tersedia</p>
+            </header>
+
+            <form id="form-tambah-tag" action="/admin/tag/tambah" method="post" class="filter">
+                <input type="text" name="namaTag" id="input-tag-baru" placeholder="Nama tag baru (contoh: landscape)">
+                <button type="submit" class="btn-primary">+ Tambah Tag</button>
+
+            </form>
+
+            <p id="error-tag" class="text-error"></p>
+
+            <form action="/admin/tag" method="get" class="filter">
+                <input type="text" name="keyword" placeholder="Cari nama tag...">
+
+                <select name="sort" id="sort-select">
+                    <option value="nama_ascending">Nama Tag (A-Z)</option>
+                    <option value="nama_descending">Nama Tag (Z-A)</option>
+                </select>
+
+                <button type="submit" class="btn-primary">Cari</button>
+            </form>
+
+            <div class="wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Tag</th>
+                            <th>Jumlah Gambar</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>sunset</td>
+                            <td>8 gambar</td>
+                            <td>
+                                <button type="button" class="btn-hapus" data-id="1" data-nama="sunset" data-gambar="8">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>vacation</td>
+                            <td>6 gambar</td>
+                            <td>
+                                <button type="button" class="btn-hapus" data-id="2" data-nama="vaccation" data-gambar="6">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <nav class="paginasi" aria-label="Navigasi Halaman">
+                <span>Menampilkan 1-2 dari 8 Tag</span>
+                <div class="page-links">
+                    <a href="?page=1" class="disabled">Sebelumnya</a>
+                    <a href="?page=1" class="active">1</a>
+                    <a href="?page=2">2</a>
+                    <a href="?page=1">Berikutnya</a>
+                </div>
+            </nav>
+
+        </main>
+
+        <dialog id="modal-hapus" class="modal-box">
+            <h3>Hapus Tag?</h3>
+            <p id="teks-konfirmasi">Tag akan dilepas dari gambar. Gambar tidak ikut dihapus</p>
+
+            <div class="modal-actions">
+                <button type="button" id="btn-batal" class="btn-secondary">Batal</button>
+
+                <form id="form-hapus" action="/admin/tag/hapus" method="post">
+                    <input type="hidden" name="tagId" id="input-tag-id">
+                    <button type="submit" class="btn-danger">Ya, Hapus Tag</button>
+                </form>
+            </div>
+        </dialog>
+
+        <script src="/js/admin-tag.js"></script>
+    </body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Statistik Tag</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/css/admin.css">
+    </head>
+
+    <body>
+        <nav class="navbar">
+            <div class="brand">
+                <strong>Bingkai Sunyi</strong>
+                <br>
+                <span>admin</span>
+            </div>
+
+            <div class="links">
+                <a href="/admin/pengguna">Pengguna</a>
+                <a href="/admin/tag">Tag</a>
+                <a href="/admin/statistik" class="active">Statisktik</a>
+            </div>
+
+            <div class="actions">
+                <a href="/galeri">Lihat Galeri</a>
+                <a href="/logout">Keluar</a>
+            </div>
+        </nav>
+
+        <main class="container">
+            <header class="pageheader">
+                <div>
+                    <h1>Statistik Tag</h1>
+                    <p>Jumlah penggunaan tag pada seluruh gambar komunitas.</p>
+                </div>
+            
+
+                <div class="ringkasan-stat">
+                    <span> <strong>24</strong> pengguna</span>
+                    <span> <strong>18</strong> gambar</span>
+                    <span> <strong>8</strong> tag</span>
+                </div>
+
+            </header>
+
+
+            <section class="stat-kartu">
+                <div class="stat-katu-atas">
+                    <h2>Popularitas Tag</h2>
+
+                    <select id="mode-grafik">
+                        <option value="jumlah">Jumlah gambar</option>
+                        <option value="persen">Persentase (%)</option>
+                    </select>
+                </div>
+                
+                <div class="list-chart">
+
+                    <div class="chart-row" data-jumlah="8" data-persen="44.4%">
+                        <span class="chart-label">sunset</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 100%;"></div>
+                        </div>
+                        <span class="chart-value">8</span>
+                    </div>
+                
+                    <div class="chart-row" data-jumlah="6" data-persen="33.3%">
+                        <span class="chart-label">vacation</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 75%;"></div>
+                        </div>
+                        <span class="chart-value">6</span>
+                    </div>
+
+
+                    <div class="chart-row" data-jumlah="4" data-persen="22.2%">
+                        <span class="chart-label">vacation</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 50%;"></div>
+                        </div>
+                        <span class="chart-value">4</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="highlight">
+                <strong>Sunset</strong> menjadi tag favorit komunitas dengan total <strong>8 gambar</strong>
+            </div>
+
+        </main>
+
+        <script src="/js/admin-statistik.js"></script>
+    </body>
+</html>
