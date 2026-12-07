@@ -37,7 +37,7 @@ public class AuthController {
                            Model model) {
 
         if(dto.getPassword() != null && !dto.getPassword().equals(dto.getConfirmpassword())) {
-            bindingResult.rejectValue("confirmPassword", "error.pengguna", "Konfirmasi password tidak cocok");
+            bindingResult.rejectValue("confirmpassword", "error.pengguna", "Konfirmasi password tidak cocok");
         }
 
         if(bindingResult.hasErrors()) {

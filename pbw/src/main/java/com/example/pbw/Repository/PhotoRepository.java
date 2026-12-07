@@ -1,10 +1,11 @@
-package com.example.pbw.Repository;
+package com.example.pbw.repository;
 
-import com.example.pbw.Model.Photo;
 import java.util.List;
 
-public interface PhotoRepository {
-    int countPhotos(String tag, String keyword);
+import com.example.pbw.model.Photo;
 
-    List<Photo> findPhotosPage(String tag, String keyword, String sort, int pageSize, int offset);
+public interface PhotoRepository {
+    int countPhotos(List<String> tags, String keyword);
+
+    List<Photo> findPhotosPage(List<String> tags, String keyword, String sort, int pageSize, int offset);
 }

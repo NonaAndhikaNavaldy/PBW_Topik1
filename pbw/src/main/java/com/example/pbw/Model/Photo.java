@@ -1,10 +1,12 @@
-package com.example.pbw.Model;
+package com.example.pbw.model;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Photo {
     private Long id;
     private String title;
     private String authorUsername;
-    private String tag;
+    private List<String> tags;
     private String imagePath;
 
     public Photo() {
@@ -34,12 +36,16 @@ public class Photo {
         this.authorUsername = authorUsername;
     }
 
-    public String getTag() {
-        return tag;
+    public List<String> getTags() {
+        return tags;
     }
 
-    public void setTag(String tag) {
-        this.tag = tag;
+    public void setTags(List<String> tags) {
+        if(tags == null){
+            this.tags = new ArrayList<String>();
+        }else{
+            this.tags = tags;
+        }
     }
 
     public String getImagePath() {

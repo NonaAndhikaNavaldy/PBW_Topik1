@@ -8,165 +8,173 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/explore.css}" href="/css/explore.css">
+    <link rel="stylesheet" th:href="@{/css/explore.css}" href="../static/css/explore.css">
 </head>
 
 <body>
 
-    <div class="top-bar">
-        <p>Bingkai momen. Simpan cerita. &bull; Galeri bersama untuk setiap sudut pandang.</p>
-    </div>
-
     <header class="navbar">
         <div class="nav-left">
             <a th:href="@{/}" href="/" class="brand">Bingkai Sunyi</a>
-            <nav class="nav-links">
-                <a th:href="@{/explore}" href="/explore" class="active">GALERI</a>
-                <a th:href="@{/(#tentang)}" href="/#tentang">TENTANG KAMI</a>
-                <a th:href="@{/(#cara)}" href="/#cara">CARA BERBAGI</a>
-            </nav>
+            <a th:href="@{/explore}" href="/explore" class="nav-link-top">Galeri</a>
         </div>
 
+        <form th:action="@{/explore}" action="/explore" method="get" class="nav-search">
+            <input type="hidden" name="sort" th:value="${sort}">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Cari berdasarkan deskripsi gambar...">
+        </form>
+
         <div class="nav-right">
-            <form th:action="@{/explore}" action="/explore" method="get" class="nav-search">
-                <input type="text" name="keyword" placeholder="Cari foto">
-            </form>
-            <a th:href="@{/login}" href="/login" class="nav-login">MASUK</a>
-            <a th:href="@{/register}" href="/register" class="btn-daftar">DAFTAR</a>
+            <span class="nav-user" th:if="${user != null}" th:text="${user.name}"></span>
+            <a th:href="@{/upload}" href="/upload" class="btn-daftar" th:if="${user != null}">+ Unggah</a>
+
+            <a th:href="@{/login}" href="/login" class="nav-login" th:unless="${user != null}">Masuk</a>
+            <a th:href="@{/register}" href="/register" class="btn-daftar" th:unless="${user != null}">Daftar</a>
         </div>
     </header>
+
+    <nav class="sub-nav" aria-label="Navigasi galeri">
+        <a th:href="@{/explore}" href="/explore" class="sub-link active">Galeri</a>
+        <a th:href="@{/foto-saya}" href="/foto-saya" class="sub-link">Foto saya</a>
+        <a th:href="@{/upload}" href="/upload" class="sub-link">Unggah gambar</a>
+        <a href="/#tentang" class="sub-link">Tentang kami</a>
+    </nav>
 
     <main class="explore-page">
 
         <section class="explore-header">
             <div class="explore-title-row">
-                <h1>Jelajahi</h1>
-                <p>Temukan cerita dan sudut pandang dari berbagai momen di sekitar.</p>
+                <div>
+                    <h1>Jelajahi</h1>
+                </div>
+                <p class="total-info" th:text="${totalItems} + ' gambar tersedia'"></p>
             </div>
 
             <div class="explore-controls">
-                <div class="filter-tags">
-                    <a th:href="@{/explore}" href="/explore" class="tag active">Semua</a>
-                    <a th:href="@{/explore(tag='senja')}" href="/explore?tag=senja" class="tag">#senja</a>
-                    <a th:href="@{/explore(tag='kopi')}" href="/explore?tag=kopi" class="tag">#kopi</a>
-                    <a th:href="@{/explore(tag='kota')}" href="/explore?tag=kota" class="tag">#kota</a>
-                    <a th:href="@{/explore(tag='alam')}" href="/explore?tag=alam" class="tag">#alam</a>
-                    <a th:href="@{/explore(tag='sunyi')}" href="/explore?tag=sunyi" class="tag">#sunyi</a>
-                </div>
+                <form th:action="@{/explore}" action="/explore" method="get" class="tag-filter-form" id="tagFilterForm">
+                    <input type="hidden" name="keyword" th:value="${keyword}">
+                    <input type="hidden" name="sort" th:value="${sort}">
+
+                    <span class="filter-label">Filter tag</span>
+                    <button type="button" class="btn-pilih-tag" onclick="toggleTagPanel()">+ Pilih beberapa tag</button>
+                    <span class="filter-note">Foto harus memiliki semua tag pilihan.</span>
+
+                    <div class="tag-panel" id="tagPanel">
+                        <label class="tag-option">
+                            <input type="checkbox" name="tag" value="sunset"
+                                th:checked="${tag != null and #lists.contains(tag, 'sunset')}">
+                            sunset
+                        </label>
+                        <label class="tag-option">
+                            <input type="checkbox" name="tag" value="vacation"
+                                th:checked="${tag != null and #lists.contains(tag, 'vacation')}">
+                            vacation
+                        </label>
+                        <label class="tag-option">
+                            <input type="checkbox" name="tag" value="nature"
+                                th:checked="${tag != null and #lists.contains(tag, 'nature')}">
+                            nature
+                        </label>
+                        <label class="tag-option">
+                            <input type="checkbox" name="tag" value="city"
+                                th:checked="${tag != null and #lists.contains(tag, 'city')}">
+                            city
+                        </label>
+                        <label class="tag-option">
+                            <input type="checkbox" name="tag" value="daily"
+                                th:checked="${tag != null and #lists.contains(tag, 'daily')}">
+                            daily
+                        </label>
+                        <label class="tag-option">
+                            <input type="checkbox" name="tag" value="potret"
+                                th:checked="${tag != null and #lists.contains(tag, 'potret')}">
+                            potret
+                        </label>
+                        <button type="submit" class="btn-terapkan-tag">Terapkan</button>
+                        <a th:href="@{/explore(keyword=${keyword}, sort=${sort})}" href="/explore"
+                            class="reset-tag">Reset</a>
+                    </div>
+                </form>
 
                 <form th:action="@{/explore}" action="/explore" method="get" class="sort-form">
-                    <label for="sort-by">Urutkan:</label>
-                    <select id="sort-by" name="sort">
-                        <option value="terbaru" selected>Terbaru</option>
-                        <option value="terlama">Terlama</option>
+                    <input type="hidden" name="keyword" th:value="${keyword}">
+                    <select id="sort-by" name="sort" onchange="this.form.submit()">
+                        <option value="terbaru" th:selected="${sort == null or sort == '' or sort == 'terbaru'}">Terbaru
+                            &darr;</option>
+                        <option value="terlama" th:selected="${sort == 'terlama'}">Terlama &uarr;</option>
                     </select>
                 </form>
             </div>
         </section>
 
         <section>
-            <div class="grid-galeri">
+            <p class="empty-state" th:if="${#lists.isEmpty(photos)}">Belum ada foto yang sesuai dengan pencarian atau
+                filter.</p>
 
-                <article class="kartu-foto">
-                    <a href="/detail-foto" class="foto-link">
-                        <img th:src="@{/image/jonatan-pie-3l3RwQdHRHg-unsplash.jpg}" src="/image/jonatan-pie-3l3RwQdHRHg-unsplash.jpg" alt="Langit senja di tepi pantai">
+            <div class="grid-galeri" th:if="${!#lists.isEmpty(photos)}">
+                <article class="kartu-foto" th:each="photo : ${photos}">
+                    <a th:href="@{/detail-foto(id=${photo.id})}" href="/detail-foto" class="foto-link">
+                        <img th:src="@{${photo.imagePath}}" th:alt="${photo.title}">
                         <div class="kartu-overlay">
-                            <p class="kartu-judul">Senja di tepi laut</p>
+                            <p class="kartu-judul" th:text="${photo.title}"></p>
                             <div class="kartu-meta">
-                                <span class="kartu-author">@nadia.putri</span>
-                                <span class="kartu-tag">#senja</span>
+                                <span class="kartu-author" th:text="'@' + ${photo.authorUsername}"></span>
+                                <span class="kartu-tags">
+                                    <th:block th:each="t, stat : ${photo.tags}">
+                                        <span th:text="${t}"></span><span th:if="${!stat.last}"> &middot; </span>
+                                    </th:block>
+                                </span>
                             </div>
                         </div>
                     </a>
                 </article>
-
-                <article class="kartu-foto">
-                    <a href="/detail-foto" class="foto-link">
-                        <img th:src="@{/image/jack-anstey-XVoyX7l9ocY-unsplash.jpg}" src="/image/jack-anstey-XVoyX7l9ocY-unsplash.jpg" alt="Jeda kopi dan buku">
-                        <div class="kartu-overlay">
-                            <p class="kartu-judul">Jeda di sore hari</p>
-                            <div class="kartu-meta">
-                                <span class="kartu-author">@dimas.aditya</span>
-                                <span class="kartu-tag">#kopi</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="kartu-foto">
-                    <a href="/detail-foto" class="foto-link">
-                        <img th:src="@{/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg}" src="/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg" alt="Sudut kota di sore hari">
-                        <div class="kartu-overlay">
-                            <p class="kartu-judul">Sudut kota yang tenang</p>
-                            <div class="kartu-meta">
-                                <span class="kartu-author">@clarissa.m</span>
-                                <span class="kartu-tag">#kota</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="kartu-foto">
-                    <a href="/detail-foto" class="foto-link">
-                        <img th:src="@{/image/sean-oulashin-KMn4VEeEPR8-unsplash.jpg}" src="/image/sean-oulashin-KMn4VEeEPR8-unsplash.jpg" alt="Pantai yang tenang">
-                        <div class="kartu-overlay">
-                            <p class="kartu-judul">Angin sore dan garis horizon</p>
-                            <div class="kartu-meta">
-                                <span class="kartu-author">@salsa.ayu</span>
-                                <span class="kartu-tag">#alam</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="kartu-foto">
-                    <a href="/detail-foto" class="foto-link">
-                        <img th:src="@{/image/Train.jpg}" src="/image/Train.jpg" alt="Perjalanan kereta">
-                        <div class="kartu-overlay">
-                            <p class="kartu-judul">Kereta berjalan di kala senja</p>
-                            <div class="kartu-meta">
-                                <span class="kartu-author">@rafi.pratama</span>
-                                <span class="kartu-tag">#sunyi</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="kartu-foto">
-                    <a href="/detail-foto" class="foto-link">
-                        <img th:src="@{/image/Jakarta.png}" src="/image/Jakarta.png" alt="Suasana kota">
-                        <div class="kartu-overlay">
-                            <p class="kartu-judul">Langkah pelan di sudut kota</p>
-                            <div class="kartu-meta">
-                                <span class="kartu-author">@bagas.wicaksono</span>
-                                <span class="kartu-tag">#kota</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
             </div>
         </section>
 
-        <nav class="pagination" aria-label="Navigasi halaman galeri">
-            <a th:href="@{/explore(page=1)}" href="/explore?page=1" class="page-btn">&laquo; Sebelumnya</a>
-            <a th:href="@{/explore(page=1)}" href="/explore?page=1" class="page-num active">1</a>
-            <a th:href="@{/explore(page=2)}" href="/explore?page=2" class="page-num">2</a>
-            <a th:href="@{/explore(page=3)}" href="/explore?page=3" class="page-num">3</a>
-            <a th:href="@{/explore(page=2)}" href="/explore?page=2" class="page-btn">Berikutnya &raquo;</a>
-        </nav>
+        <section class="pagination-bar"
+            th:with="pageNow=${currentPage != null and currentPage > 0 ? currentPage : 1}, maxPage=${totalPages != null and totalPages > 0 ? totalPages : 1}, totalData=${totalItems != null ? totalItems : 0}">
+            <p class="showing-info" th:if="${totalData > 0}"
+                th:text="'Menampilkan ' + ${((pageNow - 1) * 6) + 1} + '–' + ${pageNow * 6 < totalData ? pageNow * 6 : totalData} + ' dari ' + ${totalData} + ' gambar'">
+            </p>
+            <p class="showing-info" th:if="${totalData == 0}">Menampilkan 0 dari 0 gambar</p>
+
+            <nav class="pagination" aria-label="Navigasi halaman galeri">
+                <a th:href="${pageNow > 1} ? @{/explore(page=${pageNow - 1}, tag=${tag}, keyword=${keyword}, sort=${sort})} : 'javascript:void(0)'"
+                    th:class="${pageNow > 1} ? 'page-btn' : 'page-btn disabled'"
+                    th:attr="aria-disabled=${pageNow <= 1}, tabindex=${pageNow <= 1 ? '-1' : null}"
+                    aria-label="Halaman sebelumnya">Sebelumnya</a>
+
+                <a th:each="i : ${#numbers.sequence(1, maxPage)}"
+                    th:href="@{/explore(page=${i}, tag=${tag}, keyword=${keyword}, sort=${sort})}" th:text="${i}"
+                    th:class="${i == pageNow} ? 'page-num active' : 'page-num'">1</a>
+
+                <a th:href="${pageNow < maxPage} ? @{/explore(page=${pageNow + 1}, tag=${tag}, keyword=${keyword}, sort=${sort})} : 'javascript:void(0)'"
+                    th:class="${pageNow < maxPage} ? 'page-btn' : 'page-btn disabled'"
+                    th:attr="aria-disabled=${pageNow >= maxPage}, tabindex=${pageNow >= maxPage ? '-1' : null}"
+                    aria-label="Halaman berikutnya">Berikutnya</a>
+            </nav>
+        </section>
+
+        <p class="explore-tagline">Setiap gambar punya cerita. Temukan sudut pandangmu berikutnya.</p>
 
     </main>
 
     <footer class="footer">
         <p>&copy; 2026 Bingkai Sunyi</p>
         <div class="footer-links">
-            <a th:href="@{/(#tentang)}" href="/#tentang">Tentang kami</a>
+            <a href="/#tentang">Tentang kami</a>
             <a th:href="@{/explore}" href="/explore">Galeri</a>
-            <a th:href="@{/(#cara)}" href="/#cara">Panduan komunitas</a>
+            <a href="/#cara">Panduan komunitas</a>
             <a href="#">Privasi</a>
         </div>
     </footer>
+
+    <script>
+        function toggleTagPanel() {
+            var panel = document.getElementById("tagPanel");
+            panel.classList.toggle("show");
+        }
+    </script>
 
 </body>
 
