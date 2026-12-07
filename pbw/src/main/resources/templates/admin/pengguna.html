@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Kelola Pengguna</title>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="/css/admin.css">
@@ -23,26 +24,24 @@
             </div>
 
             <div class="actions">
-                <a href="/galeri">Lihat Galeri</a>
                 <a href="/logout">Keluar</a>
             </div>
-
         </nav>
 
         <main class="container">
             <header class="pageheader">
                 <h1>Kelola Pengguna</h1>
-                <p>Cari, Urutkan, atau hapus akun pengguna komunitas.</p>
+                <p>Cari, urutkan, atau hapus akun pengguna komunitas.</p>
             </header>
 
             <form action="/admin/pengguna" method="get" class="filter"> 
-                <input type="text" name="keyword" placeholder="Cari username atau nama lengkap...">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Cari username atau nama lengkap...">
 
                 <select name="sort" id="sort-select">
-                    <option value="username_ascending">Username (A-Z)</option>
-                    <option value="username_descending">Username (Z-A)</option>
-                    <option value="nama_ascending">Nama (A-Z)</option>
-                    <option value="nama_descending">Nama (Z-A)</option>
+                    <option value="username_ascending" th:selected="${sort == 'username_ascending'}">Username (A-Z)</option>
+                    <option value="username_descending" th:selected="${sort == 'username_descending'}">Username (Z-A)</option>
+                    <option value="nama_ascending" th:selected="${sort == 'nama_ascending'}">Nama (A-Z)</option>
+                    <option value="nama_descending" th:selected="${sort == 'nama_descending'}">Nama (Z-A)</option>
                 </select>
 
                 <button type="submit" class="btn-primary">Cari</button>
@@ -54,18 +53,20 @@
                         <tr>
                             <th>Username</th>
                             <th>Nama Lengkap</th>
-                            <th>Jumlah Gambar</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>nadia.putri</td>
-                            <td>Nadia Putri</td>
-                            <td>3</td>
+                        <tr th:if="${#lists.isEmpty(daftarPengguna)}">
+                            <td colspan="3" style="text-align: center;">Tidak ada pengguna yang ditemukan.</td>
+                        </tr>
+                        <tr th:each="u : ${daftarPengguna}">
+                            <td th:text="${u.username}">nadia.putri</td>
+                            <td th:text="${u.name}">Nadia Putri</td>
                             <td>
-                                <button type="button" class="btn-hapus" data-id="1" data-username="nadia.putri" data-gambar="3">
+                                <button type="button" class="btn-hapus"
+                                        th:attr="data-id=${u.idUser}, data-username=${u.username}">
                                     Hapus
                                 </button>
                             </td>
@@ -74,13 +75,21 @@
                 </table>
             </div>
 
-            <nav class="paginasi" aria-label="Navigasi Halaman">
-                <span>Menampilkan 1-2 dari 24 Pengguna</span>
+            <nav class="paginasi" aria-label="Navigasi Halaman" th:if="${totalData > 0}">
+                <span th:text="|Menampilkan ${startRow}-${endRow} dari ${totalData} Pengguna|">
+                    Menampilkan 1-5 dari 7 Pengguna
+                </span>
                 <div class="page-links">
-                    <a href="?page=1" class="disabled">Sebelumnya</a>
-                    <a href="?page=1" class="active">1</a>
-                    <a href="?page=2">2</a>
-                    <a href="?page=2">Berikutnya</a>
+                    <a th:href="${currentPage > 1} ? @{/admin/pengguna(keyword=${keyword}, sort=${sort}, page=${currentPage - 1})} : '#'"
+                       th:classappend="${currentPage <= 1} ? 'disabled'">Sebelumnya</a>
+
+                    <a th:each="i : ${#numbers.sequence(1, totalPages)}"
+                       th:href="@{/admin/pengguna(keyword=${keyword}, sort=${sort}, page=${i})}"
+                       th:text="${i}"
+                       th:classappend="${i == currentPage} ? 'active'">1</a>
+
+                    <a th:href="${currentPage < totalPages} ? @{/admin/pengguna(keyword=${keyword}, sort=${sort}, page=${currentPage + 1})} : '#'"
+                       th:classappend="${currentPage >= totalPages} ? 'disabled'">Berikutnya</a>
                 </div>
             </nav>
 
@@ -88,7 +97,7 @@
 
         <dialog id="modal-hapus" class="modal-box">
             <h3>Hapus Pengguna?</h3>
-            <p id="teks-konfirmasi">Akun dan seluruh gambarnya akan dihapus permanen.</p>
+            <p id="teks-konfirmasi">Akun pengguna ini akan dihapus permanen.</p>
 
             <div class="modal-actions">
                 <button type="button" id="btn-batal" class="btn-secondary">Batal</button>
@@ -96,7 +105,6 @@
                 <form id="form-hapus" action="/admin/pengguna/hapus" method="post">
                     <input type="hidden" name="userId" id="input-user-id">
                     <button type="submit" class="btn-danger">YA, Hapus</button>
-
                 </form>
             </div>
         </dialog>
