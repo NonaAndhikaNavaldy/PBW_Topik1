@@ -4,7 +4,7 @@ import com.example.pbw.Model.Photo;
 import java.util.List;
 
 public interface PhotoRepository {
-    int countPhotos(String tag, String keyword);
+    int countPhotos(List<String> tags, String keyword);
 
-    List<Photo> findPhotosPage(String tag, String keyword, String sort, int pageSize, int offset);
+    List<Photo> findPhotosPage(List<String> tags, String keyword, String sort, int pageSize, int offset);
 }

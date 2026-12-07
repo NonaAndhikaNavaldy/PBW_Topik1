@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -30,12 +31,22 @@ public class PageController {
     @GetMapping("/explore")
     public String explore(
             @RequestParam(defaultValue = "1") int page,
-            @RequestParam(required = false) String tag,
+            @RequestParam(required = false) List<String> tag,
             @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "terbaru") String sort,
             HttpSession session,
             Model model
     ) {
+        List<String> activeTags = new ArrayList<String>();
+        if(tag != null){
+            for(int i = 0; i < tag.size(); i++){
+                String item = tag.get(i);
+                if(item != null && !item.isBlank()){
+                    activeTags.add(item.trim());
+                }
+            }
+        }
+        
         int pageSize = 6;
         int requestedPage = page;
         if (requestedPage < 1) {

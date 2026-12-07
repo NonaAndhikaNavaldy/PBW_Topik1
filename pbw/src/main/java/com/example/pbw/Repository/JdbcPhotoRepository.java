@@ -24,24 +24,32 @@ public class JdbcPhotoRepository implements PhotoRepository {
             photo.setId(rs.getLong("id"));
             photo.setTitle(rs.getString("title"));
             photo.setAuthorUsername(rs.getString("author_username"));
-            photo.setTag(rs.getString("tag"));
             photo.setImagePath(rs.getString("image_path"));
             return photo;
         }
     };
 
     @Override
-    public int countPhotos(String tag, String keyword) {
-        String sql = "SELECT COUNT(*) FROM photos WHERE 1=1";
+    public int countPhotos(List<String> tags, String keyword) {
+        String sql = "SELECT COUNT(*) FROM photos p WHERE 1=1";
         List<Object> params = new ArrayList<Object>();
 
-        if (tag != null && !tag.isBlank()) {
-            sql = sql + " AND LOWER(tag) = LOWER(?)";
-            params.add(tag.trim());
+        if (tags != null) {
+            for (int i = 0; i < tags.size(); i++) {
+                String t = tags.get(i);
+                if (t != null && !t.isBlank()) {
+                    sql = sql + " AND EXISTS ( "
+                            + "SELECT 1 FROM photo_tags pt "
+                            + "JOIN tags tg ON pt.tag_id = tg.id "
+                            + "WHERE pt.photo_id = p.id AND LOWER(tg.nama_tag) = LOWER(?) "
+                            + ")";
+                    params.add(t.trim());
+                }
+            }
         }
 
         if (keyword != null && !keyword.isBlank()) {
-            sql = sql + " AND LOWER(title) LIKE LOWER(?)";
+            sql = sql + " AND LOWER(p.title) LIKE LOWER(?)";
             params.add("%" + keyword.trim() + "%");
         }
 
@@ -53,17 +61,26 @@ public class JdbcPhotoRepository implements PhotoRepository {
     }
 
     @Override
-    public List<Photo> findPhotosPage(String tag, String keyword, String sort, int pageSize, int offset) {
-        String sql = "SELECT id, title, author_username, tag, image_path FROM photos WHERE 1=1";
+    public List<Photo> findPhotosPage(List<String> tags, String keyword, String sort, int pageSize, int offset) {
+        String sql = "SELECT p.id, p.title, p.author_username, p.image_path FROM photos WHERE 1=1";
         List<Object> params = new ArrayList<Object>();
 
-        if (tag != null && !tag.isBlank()) {
-            sql = sql + " AND LOWER(tag) = LOWER(?)";
-            params.add(tag.trim());
+        if (tags != null) {
+            for (int i = 0; i < tags.size(); i++) {
+                String t = tags.get(i);
+                if (t != null && !t.isBlank()) {
+                    sql = sql + " AND EXISTS ("
+                            + "SELECT 1 FROM photo_tags pt "
+                            + "JOIN tags tg ON pt.tag_id = tg.id "
+                            + "WHERE pt.photo_id = p.id AND LOWER(tg.nama_tag) = LOWER(?)"
+                            + ")";
+                    params.add(t.trim());
+                }
+            }
         }
 
         if (keyword != null && !keyword.isBlank()) {
-            sql = sql + " AND LOWER(title) LIKE LOWER(?)";
+            sql = sql + " AND LOWER(p.title) LIKE LOWER(?)";
             params.add("%" + keyword.trim() + "%");
         }
 
@@ -77,6 +94,16 @@ public class JdbcPhotoRepository implements PhotoRepository {
         params.add(pageSize);
         params.add(offset);
 
-        return jdbcTemplate.query(sql, photoRowMapper, params.toArray());
+        List<Photo> photos = jdbcTemplate.query(sql, photoRowMapper, params.toArray());
+        String tagSql = "SELECT tg.nama_tag FROM photo_tags pt "
+                + "JOIN tags tg ON pt.tag_id = tg.id "
+                + "WHERE pt.photo_id = ? ORDER BY tg.nama_tag ASC";
+
+        for (int i = 0; i < photos.size(); i++) {
+            Photo p = photos.get(i);
+            List<String> photoTags = jdbcTemplate.queryForList(tagSql, String.class, p.getId());
+            p.setTags(photoTags);
+        }
+        return photos;
     }
 }
