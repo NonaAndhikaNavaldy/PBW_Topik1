@@ -182,6 +182,7 @@
       line-height: 1.4;
       color: #dc2626;
       text-align: center;
+      margin-bottom: 4px;
     }
 
     /* Kredit Foto di Pojok Kanan Bawah */
@@ -225,26 +226,26 @@
         <div class="brand-label">BINGKAI SUNYI</div>
         <h1 class="auth-title">Buat akun Bingkai Sunyi</h1>
 
-        <form th:action="@{/register}" th:object="${pengguna}" method="POST">
+        <form th:action="@{/register}" th:object="${pengguna}" method="post">
           <div class="input-group">
-            <label for="nama">Nama lengkap</label>
-            <input type="text" id="nama" th:field="*{name}" placeholder="Masukkan nama lengkap" required>
+            <label for="name">Nama Lengkap</label>
+            <input id="name" type="text" th:field="*{name}" required minlength="4" maxlength="50" />
           </div>
 
           <div class="input-group">
             <label for="username">Username</label>
-            <input type="text" id="username" th:field="*{username}" placeholder="Pilih username" required>
+            <input id="username" type="text" th:field="*{username}" required minlength="4" maxlength="30" />
           </div>
 
           <div class="input-group has-helper">
             <label for="password">Password</label>
-            <input type="password" id="password" th:field="*{password}" placeholder="Masukkan password" minlength="8" required>
+            <input id="password" type="password" th:field="*{password}" required minlength="4" maxlength="60" />
           </div>
-          <p class="helper-text">Gunakan minimal 8 karakter.</p>
+          <div class="helper-text">Minimal 4 karakter</div>
 
           <div class="input-group">
-            <label for="confirmPassword">Konfirmasi password</label>
-            <input type="password" id="confirmpassword" th:field="*{confirmpassword}" placeholder="Ulangi password" minlength="8" required>
+            <label for="confirmpassword">Konfirmasi Password</label>
+            <input id="confirmpassword" type="password" th:field="*{confirmpassword}" required minlength="4" maxlength="60" />
           </div>
 
           <button type="submit" class="btn-submit">Daftar</button>

@@ -30,6 +30,12 @@ public class JdbcUserRepository implements UserRepository {
         return results.isEmpty() ? Optional.empty() : Optional.of(results.get(0));
     }
 
+    @Override
+    public List<User> findAll() {
+        String sql = "SELECT * FROM users ORDER BY idUser ASC";
+        return jdbcTemplate.query(sql, this::mapRowToUser);
+    }
+
     private User mapRowToUser(ResultSet rs, int rowNum) throws SQLException {
         return new User(
             rs.getLong("idUser"),

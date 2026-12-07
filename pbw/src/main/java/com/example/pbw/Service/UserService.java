@@ -25,8 +25,9 @@ public class UserService {
                 0L, dto.getUsername(),
                 passwordEncoder.encode(dto.getPassword()),
                 dto.getName(),
-                "USER"
+                "PENGGUNA"
             );
+            
             userRepository.save(user);
             return true;
         } catch (Exception e) {
