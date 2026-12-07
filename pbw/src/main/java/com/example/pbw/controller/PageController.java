@@ -1,8 +1,10 @@
 package com.example.pbw.controller;
 
-import com.example.pbw.Model.Photo;
+import com.example.pbw.model.Photo;
 import com.example.pbw.model.User;
-import com.example.pbw.Repository.PhotoRepository;
+import com.example.pbw.repository.PhotoRepository;
+import com.example.pbw.repository.UserRepository;
+
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -15,6 +17,9 @@ import java.util.List;
 
 @Controller
 public class PageController {
+
+    @Autowired 
+    private UserRepository userRepository;
 
     @Autowired
     private PhotoRepository photoRepository;
@@ -80,5 +85,19 @@ public class PageController {
         model.addAttribute("keyword", keyword);
         model.addAttribute("sort", sort);
         return "explore";
+    }
+
+    @GetMapping("/admin/users")
+    public String adminUsers(HttpSession session, Model model) {
+        User currentUser = (User) session.getAttribute("user");
+        if(currentUser == null) {
+            return "redirect:/login";
+        }
+        if(!"ADMIN".equalsIgnoreCase(currentUser.getRole())) {
+            return "redirect:/";
+        }
+        model.addAttribute("user", currentUser);
+        model.addAttribute("users", userRepository.findAll());
+        return "admin/Pengguna";
     }
 }

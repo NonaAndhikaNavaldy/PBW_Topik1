@@ -1,5 +1,6 @@
 package com.example.pbw.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import com.example.pbw.model.User;
@@ -7,4 +8,5 @@ import com.example.pbw.model.User;
 public interface UserRepository {
     void save(User user) throws Exception;
     Optional<User> findByUsername(String username);
+    List<User> findAll();
 }

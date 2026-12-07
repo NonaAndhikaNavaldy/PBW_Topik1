@@ -3,6 +3,7 @@ package com.example.pbw.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,6 +15,7 @@ import com.example.pbw.model.User;
 import com.example.pbw.service.UserService;
 
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 
 @Controller 
 public class AuthController {
@@ -30,10 +32,21 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public String register(@ModelAttribute("pengguna") RegisterDto dto, Model model) {
-        boolean isSuccess = userService.register(dto);
+    public String register(@Valid @ModelAttribute("pengguna") RegisterDto dto, BindingResult bindingResult,
+                           RedirectAttributes redirectAttributes,
+                           Model model) {
 
+        if(dto.getPassword() != null && !dto.getPassword().equals(dto.getConfirmpassword())) {
+            bindingResult.rejectValue("confirmPassword", "error.pengguna", "Konfirmasi password tidak cocok");
+        }
+
+        if(bindingResult.hasErrors()) {
+            return "Register";
+        }
+
+        boolean isSuccess = userService.register(dto);
         if(isSuccess) {
+            redirectAttributes.addAttribute("registered", "true");
             return "redirect:/login";
         } else {
             model.addAttribute("error", "username sudah digunakan");
