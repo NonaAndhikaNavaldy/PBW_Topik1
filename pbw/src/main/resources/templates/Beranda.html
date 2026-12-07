@@ -31,8 +31,9 @@
             <form th:action="@{/explore}" action="/explore" method="get" class="nav-search">
                 <input type="text" name="keyword" placeholder="Cari foto">
             </form>
-            <a th:href="@{/login}" href="/login" class="nav-login">MASUK</a>
-            <a th:href="@{/register}" href="/register" class="btn-daftar">DAFTAR</a>
+            <a th:if="${user != null}" th:href="@{/logout}" href="/logout" class="nav-login">KELUAR</a>
+            <a th:unless="${user != null}" th:href="@{/login}" href="/login" class="nav-login">MASUK</a>
+            <a th:unless="${user != null}" th:href="@{/register}" href="/register" class="btn-daftar">DAFTAR</a>
         </div>
     </header>
 
@@ -42,23 +43,27 @@
             <div class="hero-left">
                 <h1>MOMEN SEDERHANA.<br>CERITA YANG<br>BERMAKNA.</h1>
                 <a th:href="@{/register}" href="/register" class="btn-primary">BERGABUNG GRATIS</a>
-                <p class="hero-subtitle">Bagikan sudut pandangmu dan temukan inspirasi dari momen sehari-hari di sekitarmu.</p>
+                <p class="hero-subtitle">Bagikan sudut pandangmu dan temukan inspirasi dari momen sehari-hari di
+                    sekitarmu.</p>
                 <a th:href="@{/explore}" href="/explore" class="link-arrow">Jelajahi galeri &rarr;</a>
             </div>
 
             <div class="hero-right">
                 <div class="slideshow">
                     <div class="slide">
-                        <img th:src="@{/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg}" src="/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg" alt="Sudut kota di sore hari">
+                        <img th:src="@{/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg}"
+                            src="/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg" alt="Sudut kota di sore hari">
                         <span class="slide-author">@nadia.putri</span>
                     </div>
                     <div class="slide">
-                        <img th:src="@{/image/jack-anstey-XVoyX7l9ocY-unsplash.jpg}" src="/image/jack-anstey-XVoyX7l9ocY-unsplash.jpg" alt="Jeda kopi dan buku">
-                        <span class="slide-author">@dimas.aditya</span>
+                        <img th:src="@{/image/jack-anstey-XVoyX7l9ocY-unsplash.jpg}"
+                            src="/image/jack-anstey-XVoyX7l9ocY-unsplash.jpg" alt="Jeda kopi dan buku">
+                        <span class="slide-author">@dimas.saputra</span>
                     </div>
                     <div class="slide">
-                        <img th:src="@{/image/jonatan-pie-3l3RwQdHRHg-unsplash.jpg}" src="/image/jonatan-pie-3l3RwQdHRHg-unsplash.jpg" alt="Langit senja di tepi pantai">
-                        <span class="slide-author">@salsa.ayu</span>
+                        <img th:src="@{/image/jonatan-pie-3l3RwQdHRHg-unsplash.jpg}"
+                            src="/image/jonatan-pie-3l3RwQdHRHg-unsplash.jpg" alt="Langit senja di tepi pantai">
+                        <span class="slide-author">@gita.permata</span>
                     </div>
                 </div>
 
@@ -82,7 +87,8 @@
                 <img th:src="@{/image/Jakarta.png}" src="/image/Jakarta.png" alt="Suasana kota dan sudut pandang">
                 <div class="about-text">
                     <h3>Tentang Bingkai Sunyi</h3>
-                    <p>Kami percaya momen kecil layak dibagikan. Bingkai Sunyi adalah galeri bersama untuk menyimpan cerita, berbagi gambar, dan menemukan perspektif baru.</p>
+                    <p>Kami percaya momen kecil layak dibagikan. Bingkai Sunyi adalah galeri bersama untuk menyimpan
+                        cerita, berbagi gambar, dan menemukan perspektif baru.</p>
                     <a th:href="@{/explore}" href="/explore" class="link-arrow">Lihat cerita dari komunitas &rarr;</a>
                 </div>
             </div>
@@ -127,6 +133,8 @@
             <a href="#">Privasi</a>
         </div>
     </footer>
+
+    <script th:src="@{/js/beranda.js}" src="/js/beranda.js"></script>
 
 </body>
 

@@ -1,7 +1,8 @@
-package com.example.pbw.Repository;
+package com.example.pbw.repository;
 
-import com.example.pbw.Model.Photo;
 import java.util.List;
+
+import com.example.pbw.model.Photo;
 
 public interface PhotoRepository {
     int countPhotos(List<String> tags, String keyword);

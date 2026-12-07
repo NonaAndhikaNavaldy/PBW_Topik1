@@ -1,6 +1,6 @@
-package com.example.pbw.Repository;
+package com.example.pbw.repository;
 
-import com.example.pbw.Model.Photo;
+import com.example.pbw.model.Photo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -38,10 +38,10 @@ public class JdbcPhotoRepository implements PhotoRepository {
             for (int i = 0; i < tags.size(); i++) {
                 String t = tags.get(i);
                 if (t != null && !t.isBlank()) {
-                    sql = sql + " AND EXISTS ( "
+                    sql = sql + " AND EXISTS ("
                             + "SELECT 1 FROM photo_tags pt "
                             + "JOIN tags tg ON pt.tag_id = tg.id "
-                            + "WHERE pt.photo_id = p.id AND LOWER(tg.nama_tag) = LOWER(?) "
+                            + "WHERE pt.photo_id = p.id AND LOWER(tg.nama_tag) = LOWER(?)"
                             + ")";
                     params.add(t.trim());
                 }
@@ -62,7 +62,7 @@ public class JdbcPhotoRepository implements PhotoRepository {
 
     @Override
     public List<Photo> findPhotosPage(List<String> tags, String keyword, String sort, int pageSize, int offset) {
-        String sql = "SELECT p.id, p.title, p.author_username, p.image_path FROM photos WHERE 1=1";
+        String sql = "SELECT p.id, p.title, p.author_username, p.image_path FROM photos p WHERE 1=1";
         List<Object> params = new ArrayList<Object>();
 
         if (tags != null) {
@@ -85,9 +85,9 @@ public class JdbcPhotoRepository implements PhotoRepository {
         }
 
         if ("terlama".equalsIgnoreCase(sort)) {
-            sql = sql + " ORDER BY id ASC";
+            sql = sql + " ORDER BY p.id ASC";
         } else {
-            sql = sql + " ORDER BY id DESC";
+            sql = sql + " ORDER BY p.id DESC";
         }
 
         sql = sql + " LIMIT ? OFFSET ?";
@@ -104,6 +104,7 @@ public class JdbcPhotoRepository implements PhotoRepository {
             List<String> photoTags = jdbcTemplate.queryForList(tagSql, String.class, p.getId());
             p.setTags(photoTags);
         }
+
         return photos;
     }
 }

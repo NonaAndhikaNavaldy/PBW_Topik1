@@ -1,4 +1,4 @@
-package com.example.pbw.Model;
+package com.example.pbw.model;
 import java.util.ArrayList;
 import java.util.List;
 

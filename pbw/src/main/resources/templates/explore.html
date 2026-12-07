@@ -37,7 +37,7 @@
         <a th:href="@{/explore}" href="/explore" class="sub-link active">Galeri</a>
         <a th:href="@{/foto-saya}" href="/foto-saya" class="sub-link">Foto saya</a>
         <a th:href="@{/upload}" href="/upload" class="sub-link">Unggah gambar</a>
-        <a th:href="@{/(#tentang)}" href="/#tentang" class="sub-link">Tentang kami</a>
+        <a href="/#tentang" class="sub-link">Tentang kami</a>
     </nav>
 
     <main class="explore-page">
@@ -142,7 +142,7 @@
                 <a th:href="${pageNow > 1} ? @{/explore(page=${pageNow - 1}, tag=${tag}, keyword=${keyword}, sort=${sort})} : 'javascript:void(0)'"
                     th:class="${pageNow > 1} ? 'page-btn' : 'page-btn disabled'"
                     th:attr="aria-disabled=${pageNow <= 1}, tabindex=${pageNow <= 1 ? '-1' : null}"
-                    aria-label="Halaman sebelumnya">&larr;</a>
+                    aria-label="Halaman sebelumnya">Sebelumnya</a>
 
                 <a th:each="i : ${#numbers.sequence(1, maxPage)}"
                     th:href="@{/explore(page=${i}, tag=${tag}, keyword=${keyword}, sort=${sort})}" th:text="${i}"
@@ -151,7 +151,7 @@
                 <a th:href="${pageNow < maxPage} ? @{/explore(page=${pageNow + 1}, tag=${tag}, keyword=${keyword}, sort=${sort})} : 'javascript:void(0)'"
                     th:class="${pageNow < maxPage} ? 'page-btn' : 'page-btn disabled'"
                     th:attr="aria-disabled=${pageNow >= maxPage}, tabindex=${pageNow >= maxPage ? '-1' : null}"
-                    aria-label="Halaman berikutnya">&rarr;</a>
+                    aria-label="Halaman berikutnya">Berikutnya</a>
             </nav>
         </section>
 
@@ -162,9 +162,9 @@
     <footer class="footer">
         <p>&copy; 2026 Bingkai Sunyi</p>
         <div class="footer-links">
-            <a th:href="@{/(#tentang)}" href="/#tentang">Tentang kami</a>
+            <a href="/#tentang">Tentang kami</a>
             <a th:href="@{/explore}" href="/explore">Galeri</a>
-            <a th:href="@{/(#cara)}" href="/#cara">Panduan komunitas</a>
+            <a href="/#cara">Panduan komunitas</a>
             <a href="#">Privasi</a>
         </div>
     </footer>

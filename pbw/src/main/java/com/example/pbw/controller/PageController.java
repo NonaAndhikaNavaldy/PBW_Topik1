@@ -98,6 +98,6 @@ public class PageController {
         }
         model.addAttribute("user", currentUser);
         model.addAttribute("users", userRepository.findAll());
-        return "admin/Pengguna";
+        return "admin/pengguna";
     }
 }
