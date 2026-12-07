@@ -1,8 +1,10 @@
-document.addEventListener('DOMContentLoaded', ()=>{
+
+document.addEventListener('DOMContentLoaded', () => {
+
     const sortSelect = document.getElementById('sort-select');
 
     if (sortSelect) {
-        sortSelect.addEventListener('change', ()=> {
+        sortSelect.addEventListener('change', () => {
             sortSelect.closest('form').submit();
         });
     }
@@ -13,23 +15,23 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const btnBatal = document.getElementById('btn-batal');
     const daftarTombolHapus = document.querySelectorAll('.btn-hapus');
 
+
     daftarTombolHapus.forEach((tombol) => {
         tombol.addEventListener('click', () => {
             const id = tombol.dataset.id;
-            const nama = tombol.dataset.nama;
-            const jumlahGambar = tombol.dataset.jumlahGambar;
+            const username = tombol.dataset.username;
 
-            inputTagId.value = id;
-            teksKonfirmasi.textContent = `Akun ${nama} dengan ${jumlahGambar} gambar akan dihapus permanen.`;
+            inputUserId.value = id;
+            teksKonfirmasi.textContent = `Akun "${username}" akan dihapus permanen.`;
             modalHapus.showModal();
 
         });
-
-        if (btnBatal) {
-            btnBatal.addEventListener('click', ()=>{
-                modalHapus.close();
-            });
-        }
     });
 
+
+    if (btnBatal) {
+        btnBatal.addEventListener('click', () => {
+            modalHapus.close();
+        });
+    }
 });
