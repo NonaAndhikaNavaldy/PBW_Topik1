@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.pbw.dto.RegisterDto;
-import com.example.pbw.model.User;
-import com.example.pbw.service.UserService;
+import com.example.pbw.Model.User;
+import com.example.pbw.Service.UserService;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -88,6 +88,6 @@ public class AuthController {
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
-        return "redirect:/explore";
+        return "redirect:/login";
     }
 }

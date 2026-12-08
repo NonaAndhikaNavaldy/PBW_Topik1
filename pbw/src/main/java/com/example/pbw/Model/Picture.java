@@ -1,4 +1,4 @@
-package com.example.pbw;
+package com.example.pbw.model;
 
 import java.time.LocalDateTime;
 import java.util.List;
