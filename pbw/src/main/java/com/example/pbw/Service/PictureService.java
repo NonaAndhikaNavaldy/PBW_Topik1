@@ -1,4 +1,4 @@
-package com.example.pbw;
+package com.example.pbw.service;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -17,6 +17,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.example.pbw.model.Picture;
 
 @Service
 public class PictureService {

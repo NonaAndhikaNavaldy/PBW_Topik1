@@ -339,8 +339,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("tabPhotos").addEventListener("click", () => switchTab("photos"));
   document.getElementById("tabAbout").addEventListener("click", () => switchTab("about"));
   document.getElementById("btnLogout").addEventListener("click", () => {
-    alert("Keluar dari akun Nadia Putri");
-  });
+  window.location.href = "/logout";
+});
 
   document.getElementById("btnCancelDelete").addEventListener("click", closeDeleteModal);
   document.getElementById("btnConfirmDelete").addEventListener("click", confirmDelete);
