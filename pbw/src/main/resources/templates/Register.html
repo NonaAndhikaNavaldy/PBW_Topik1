@@ -90,12 +90,32 @@
 
     /* Input Box dengan Label di Dalam */
     .input-group {
+      position: relative;
       border: 1px solid #9ca3af;
       border-radius: 4px;
-      padding: 8px 12px;
-      margin-bottom: 14px;
+      padding: 16px 12px 6px;
+      margin-bottom: 16px;
       background-color: #ffffff;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: #6b7280;
+      pointer-events: none;
+      transition: all 0.15s ease-out;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: 6px;
+      transform: translateY(0);
+      font-size: 10px;
+      color: #6b7280;
     }
 
     .input-group.has-helper {
@@ -107,14 +127,6 @@
       box-shadow: 0 0 0 1px #374c63;
     }
 
-    .input-group label {
-      display: block;
-      font-size: 11px;
-      font-weight: 400;
-      color: #6b7280;
-      margin-bottom: 2px;
-    }
-
     .input-group input {
       width: 100%;
       border: none;
@@ -124,6 +136,39 @@
       font-weight: 400;
       color: #111827;
       background: transparent;
+    }
+
+    .eye-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .password-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .password-wrapper input {
+      flex: 1;
+    }
+
+    .toggle-password {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.75;
+      transition: opacity 0.2s ease;
+    }
+
+    .toggle-password:hover {
+      opacity: 1;
     }
 
     /* Teks Bantuan di Bawah Input Password */
@@ -224,28 +269,38 @@
       <!-- Kotak Form Register -->
       <div class="auth-card">
         <div class="brand-label">BINGKAI SUNYI</div>
-        <h1 class="auth-title">Buat akun Bingkai Sunyi</h1>
+        <h1 class="auth-title">Buat Akun Bingkai Sunyi</h1>
 
         <form th:action="@{/register}" th:object="${pengguna}" method="post">
           <div class="input-group">
+            <input id="name" type="text" th:field="*{name}" placeholder=" " required minlength="4" maxlength="50" />
             <label for="name">Nama Lengkap</label>
-            <input id="name" type="text" th:field="*{name}" required minlength="4" maxlength="50" />
           </div>
 
           <div class="input-group">
+            <input id="username" type="text" placeholder=" " th:field="*{username}" required minlength="4" maxlength="30" />
             <label for="username">Username</label>
-            <input id="username" type="text" th:field="*{username}" required minlength="4" maxlength="30" />
           </div>
 
           <div class="input-group has-helper">
-            <label for="password">Password</label>
-            <input id="password" type="password" th:field="*{password}" required minlength="4" maxlength="60" />
+            <div class="password-wrapper">
+              <input type="password" id="password" th:field="*{password}" placeholder=" " required minlength="4" maxlength="60" />
+              <label for="password">Password</label>
+              <button type="button" class="toggle-password" onclick="togglePassword('password', this)" aria-label="Tampilkan Password">
+                <img th:src="@{/assets/eye-close.png}" alt="Lihat password" class="eye-icon">
+              </button>
+            </div>
           </div>
           <div class="helper-text">Minimal 4 karakter</div>
 
           <div class="input-group">
-            <label for="confirmpassword">Konfirmasi Password</label>
-            <input id="confirmpassword" type="password" th:field="*{confirmpassword}" required minlength="4" maxlength="60" />
+            <div class="password-wrapper">
+              <input type="password" id="confirmpassword" th:field="*{confirmpassword}" placeholder=" " required minlength="4" maxlength="60" />
+              <label for="confirmpassword">Konfirmasi Password</label>
+              <button type="button" class="toggle-password" onclick="togglePassword('confirmpassword', this)" aria-label="Tampilkan Konfirmasi Password">
+                <img th:src="@{/assets/eye-close.png}" alt="Lihat password" class="eye-icon">
+              </button>
+            </div>
           </div>
 
           <button type="submit" class="btn-submit">Daftar</button>
@@ -269,5 +324,6 @@
     </div>
   </main>
 
+  <script th:src="@{/js/auth.js}"></script>
 </body>
 </html>
