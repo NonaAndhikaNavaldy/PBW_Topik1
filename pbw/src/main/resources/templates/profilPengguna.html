@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingkai Sunyi - Profil Pengguna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/profilPengguna.css}" href="../static/css/profilPengguna.css">
+  
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#" class="brand">Bingkai Sunyi</a>
+      <a href="#" class="nav-link">Galeri</a>
+      <input
+        type="text"
+        id="globalSearch"
+        class="nav-search"
+        placeholder="Cari berdasarkan deskripsi gambar..."
+      />
+    </div>
+    <div class="nav-right">
+      <div class="user-dropdown">Nadia</div>
+      <button type="button" id="btnOpenUploadNav" class="btn-upload-nav">+ Unggah</button>
+    </div>
+  </header>
+
+  <!-- Profile Banner -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <div class="profile-info">
+        <img
+          src="../static/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg"
+          alt="Avatar Nadia Putri"
+          class="avatar"
+        />
+        <div class="profile-text">
+          <h1>Nadia Putri</h1>
+          <div class="profile-username">@nadia.putri</div>
+        </div>
+      </div>
+      <div class="photo-count-badge" id="heroPhotoCount">3 foto</div>
+    </div>
+  </section>
+
+  <!-- Tabs Bar -->
+  <nav class="tabs-wrapper">
+    <div class="tabs-container">
+      <div class="tabs-left">
+        <button type="button" class="tab-btn active" id="tabPhotos">Foto saya</button>
+        <button type="button" class="tab-btn" id="tabAbout">Tentang</button>
+        <button type="button" class="tab-btn" id="tabUpload">Unggah gambar</button>
+      </div>
+      <button type="button" class="btn-logout" id="btnLogout">Keluar akun</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Tab: Foto Saya -->
+    <div id="sectionPhotos">
+      <div class="toolbar">
+        <div class="search-group">
+          <input
+            type="text"
+            id="localSearch"
+            class="local-search-input"
+            placeholder="Cari berdasarkan deskripsi gambar atau tag (misal: sunset vacation)..."
+          />
+          <button type="button" id="btnSearch" class="btn-search">Cari</button>
+        </div>
+
+        <div class="sort-group">
+          <span id="toolbarPhotoCount">3 gambar milikmu</span>
+          <select id="sortOrder" class="sort-select">
+            <option value="newest">Terbaru </option>
+            <option value="oldest">Terlama </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="photo-grid" id="photoGrid"></div>
+
+      
+    </div>
+
+    <!-- Tab: Tentang -->
+    <div id="sectionAbout" class="about-section">
+      <h3>Informasi Pengguna</h3>
+      <div class="about-row">
+        <span class="about-label">Nama Lengkap</span>
+        <span class="about-value">Nadia Putri</span>
+      </div>
+      <div class="about-row">
+        <span class="about-label">Username</span>
+        <span class="about-value">@nadia.putri</span>
+      </div>
+      <div class="about-row">
+        <span class="about-label">Role</span>
+        <span class="about-value">Pengguna</span>
+      </div>
+      <div class="about-row">
+        <span class="about-label">Bio</span>
+        <span class="about-value">Momen yang kamu bagikan.</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>© 2026 Bingkai Sunyi</div>
+    <div class="footer-links">
+      <a href="#">Tentang kami</a>
+      <a href="#">Panduan komunitas</a>
+      <a href="#">Privasi</a>
+    </div>
+  </footer>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal-box">
+      <h3 class="modal-title">Hapus gambar ini?</h3>
+      <p class="modal-desc" id="deleteModalText">
+        "Senja di tepi laut" akan dihapus permanen dari galeri.
+      </p>
+      <div class="modal-actions-right">
+        <button type="button" class="btn-cancel" id="btnCancelDelete">Batal</button>
+        <button type="button" class="btn-confirm-delete" id="btnConfirmDelete">Ya, hapus gambar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unggah / Ubah Gambar -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal-box">
+      <h3 class="modal-title" id="formModalTitle">Ubah Gambar</h3>
+      <form id="photoForm">
+        <div class="form-group">
+          <label for="photoUrl">Pilih File Gambar atau URL Gambar</label>
+          <input type="file" id="photoFile" accept="image/*" class="form-control file-input-spaced" />
+          <input
+            type="url"
+            id="photoUrl"
+            class="form-control"
+            placeholder="https://images.unsplash.com/..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="photoDesc">Deskripsi Gambar (Maks. 120 karakter)</label>
+          <input
+            type="text"
+            id="photoDesc"
+            class="form-control"
+            maxlength="120"
+            required
+          />
+          <div class="char-counter"><span id="charCount">0</span>/120 karakter</div>
+        </div>
+
+        <div class="form-group">
+          <label>Pilih Tag (bisa lebih dari satu)</label>
+          <div class="tag-checkbox-group" id="tagCheckboxes">
+            <label class="tag-pill"><input type="checkbox" value="sunset" /> sunset</label>
+            <label class="tag-pill"><input type="checkbox" value="vacation" /> vacation</label>
+            <label class="tag-pill"><input type="checkbox" value="city" /> city</label>
+            <label class="tag-pill"><input type="checkbox" value="architecture" /> architecture</label>
+            <label class="tag-pill"><input type="checkbox" value="nature" /> nature</label>
+          </div>
+        </div>
+
+        <div class="modal-actions-right form-submit-row">
+          <button type="button" class="btn-cancel" id="btnCancelForm">Batal</button>
+          <button type="submit" class="btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script th:src="@{/js/profilPengguna.js}" src="../static/js/profilPengguna.js"></script>
+</body>
+</html>
