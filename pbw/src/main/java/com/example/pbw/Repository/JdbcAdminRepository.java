@@ -4,7 +4,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -79,7 +78,12 @@ public class JdbcAdminRepository implements AdminRepository {
 
     @Override
     public List<TagAdminDto> findTags(String keyword, String sort, int limit, int offset) {
-        String orderBy = "nama_descending".equals(sort) ? "t.nama_tag DESC" : "t.nama_tag ASC";
+        
+        String orderBy = "t.nama_tag ASC";
+
+        if ("nama_descending".equals(sort)) {
+            orderBy = "t.nama_tag DESC";
+        }
 
         String sql = "SELECT t.id, t.nama_tag, COUNT(pt.photo_id) AS jumlah_gambar " +
                      "FROM tags t " +
@@ -132,6 +136,7 @@ public class JdbcAdminRepository implements AdminRepository {
 
 
 
+    
     @Override
     public int countAllImages() {
         Integer total = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM photos", Integer.class);
@@ -144,7 +149,7 @@ public class JdbcAdminRepository implements AdminRepository {
     }
 
     @Override
-    public List<TagStatistikDto> getTagStatistik(int totalGambar) {
+    public List<TagStatistikDto> getTagStatistik() {
         String sql = "SELECT t.id, t.nama_tag, COUNT(pt.photo_id) AS jumlah_gambar " +
                      "FROM tags t " +
                      "LEFT JOIN photo_tags pt ON t.id = pt.tag_id " +
@@ -165,19 +170,16 @@ public class JdbcAdminRepository implements AdminRepository {
         for (int i = 0; i < rawList.size(); i++) {
             TagAdminDto item = rawList.get(i);
             int jml = item.getJumlahGambar();
-            String persen = "0.0%";
             
-            if (totalGambar > 0) {
-                persen = String.format(Locale.US, "%.1f%%", (jml * 100.0) / totalGambar);
-            }
             int lebarBar = 0;
             if (maxJumlah > 0) {
                 lebarBar = (int) Math.round((jml * 100.0) / maxJumlah);
-            }
+            } 
             
-            hasil.add(new TagStatistikDto(item.getNamaTag(), jml, persen, lebarBar));
+            hasil.add(new TagStatistikDto(item.getNamaTag(), jml, lebarBar));
         }
         return hasil;
     }
     
 }
+ 

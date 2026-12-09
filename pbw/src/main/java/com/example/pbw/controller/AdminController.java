@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.pbw.model.User;
-import com.example.pbw.Repository.AdminRepository;
+import com.example.pbw.repository.AdminRepository;
 import com.example.pbw.dto.TagAdminDto;
 import com.example.pbw.dto.TagStatistikDto;
 import com.example.pbw.dto.UserAdminDto;
@@ -187,7 +187,7 @@ public class AdminController {
         int totalPengguna = adminRepo.countUsers("");
         int totalGambar = adminRepo.countAllImages();
         int totalTag = adminRepo.countTags("");
-        List<TagStatistikDto> daftarStatistik = adminRepo.getTagStatistik(totalGambar);
+        List<TagStatistikDto> daftarStatistik = adminRepo.getTagStatistik();
 
         TagStatistikDto tagFavorit = null;
         if (!daftarStatistik.isEmpty() && daftarStatistik.get(0).getJumlahGambar() > 0) {

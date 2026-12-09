@@ -9,6 +9,5 @@ import lombok.Getter;
 public class TagStatistikDto {
     private String namaTag;
     private int jumlahGambar;
-    private String persen;
     private int lebarBar;
 }
