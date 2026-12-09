@@ -6,7 +6,7 @@ import lombok.Getter;
 
 @Getter 
 @AllArgsConstructor 
-class TagStatistikDto {
+public class TagStatistikDto {
     private String namaTag;
     private int jumlahGambar;
     private String persen;
