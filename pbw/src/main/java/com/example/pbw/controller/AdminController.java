@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.example.pbw.Model.User;
+import com.example.pbw.model.User;
 import com.example.pbw.Repository.AdminRepository;
 import com.example.pbw.dto.TagAdminDto;
 import com.example.pbw.dto.TagStatistikDto;

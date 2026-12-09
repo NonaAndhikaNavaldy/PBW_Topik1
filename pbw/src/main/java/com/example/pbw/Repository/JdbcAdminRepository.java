@@ -1,4 +1,4 @@
-package com.example.pbw.Repository;
+package com.example.pbw.repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
