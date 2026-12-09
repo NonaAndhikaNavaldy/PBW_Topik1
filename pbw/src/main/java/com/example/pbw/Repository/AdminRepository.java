@@ -1,4 +1,4 @@
-package com.example.pbw.Repository;
+package com.example.pbw.repository;
 
 import com.example.pbw.dto.TagAdminDto;
 import com.example.pbw.dto.TagStatistikDto;
