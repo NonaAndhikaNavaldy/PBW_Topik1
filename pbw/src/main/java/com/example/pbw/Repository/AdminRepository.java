@@ -22,5 +22,5 @@ public interface AdminRepository {
 
     //Statistik (admin)
     int countAllImages();
-    List<TagStatistikDto> getTagStatistik(int totalGambar);
+    List<TagStatistikDto> getTagStatistik();
 }
