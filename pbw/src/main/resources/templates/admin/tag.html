@@ -1,120 +1,109 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
 
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Kelola Tag</title>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="/css/admin.css">
+        <link rel="stylesheet" th:href="@{/css/admin.css}">
     </head>
 
+
     <body>
+
         <nav class="navbar">
             <div class="brand">
                 <strong>Bingkai Sunyi</strong>
                 <br>
-                <span>admin</span>
+                <span class="badge">admin</span>
             </div>
 
             <div class="links">
-                <a href="/admin/pengguna">Pengguna</a>
-                <a href="/admin/tag" class="active">Tag</a>
-                <a href="/admin/statistik">Statisktik</a>
+                <a th:href="@{/admin/pengguna}">Pengguna</a>
+                <a th:href="@{/admin/tag}" class="active">Tag</a>
+                <a th:href="@{/admin/statistik}">Statistik</a>
             </div>
 
             <div class="actions">
-                <a href="/galeri">Lihat Galeri</a>
-                <a href="/logout">Keluar</a>
+                <a th:href="@{/logout}">Keluar</a>
             </div>
         </nav>
 
         <main class="container">
             <header class="pageheader">
                 <h1>Kelola Tag</h1>
-                <p>Tambah tag baru yang unik, cari, atau hapus tag yang tersedia</p>
+                <p>Tambah, cari, urutkan, atau hapus kategori tag foto.</p>
             </header>
 
-            <form id="form-tambah-tag" action="/admin/tag/tambah" method="post" class="filter">
-                <input type="text" name="namaTag" id="input-tag-baru" placeholder="Nama tag baru (contoh: landscape)">
-                <button type="submit" class="btn-primary">+ Tambah Tag</button>
-
+            <form th:action="@{/admin/tag/tambah}" method="post" class="filter" id="form-tambah-tag">
+                <input type="text" id="input-nama-tag" name="namaTag"
+                    placeholder="Masukkan nama tag baru (contoh: landscape)..."
+                    maxlength="50" required>
+                <button type="submit" class="btn-primary">Tambah Tag</button>
             </form>
+            <p th:if="${errorTag}" class="text-error" th:text="${errorTag}"></p>
 
-            <p id="error-tag" class="text-error"></p>
-
-            <form action="/admin/tag" method="get" class="filter">
-                <input type="text" name="keyword" placeholder="Cari nama tag...">
+            <form th:action="@{/admin/tag}" method="get" class="filter">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Cari nama tag...">
 
                 <select name="sort" id="sort-select">
-                    <option value="nama_ascending">Nama Tag (A-Z)</option>
-                    <option value="nama_descending">Nama Tag (Z-A)</option>
+                    <option value="nama_ascending" th:selected="${sort == 'nama_ascending'}">Nama Tag (A-Z)</option>
+                    <option value="nama_descending" th:selected="${sort == 'nama_descending'}">Nama Tag (Z-A)</option>
                 </select>
 
-                <button type="submit" class="btn-primary">Cari</button>
+                <button type="submit" class="btn-secondary">Cari</button>
             </form>
 
             <div class="wrapper">
                 <table>
                     <thead>
                         <tr>
+                            <th>No</th>
                             <th>Nama Tag</th>
                             <th>Jumlah Gambar</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
-
                     <tbody>
-                        <tr>
-                            <td>sunset</td>
-                            <td>8 gambar</td>
-                            <td>
-                                <button type="button" class="btn-hapus" data-id="1" data-nama="sunset" data-gambar="8">
-                                    Hapus
-                                </button>
-                            </td>
+                        <tr th:if="${#lists.isEmpty(daftarTag)}">
+                            <td colspan="4">Tidak ada tag yang ditemukan.</td>
                         </tr>
-
-                        <tr>
-                            <td>vacation</td>
-                            <td>6 gambar</td>
+                        <tr th:each="t, iterStat : ${daftarTag}">
+                            <td th:text="${startRow + iterStat.index}">1</td>
+                            <td th:text="'#' + ${t.namaTag}">#sunset</td>
+                            <td th:text="${t.jumlahGambar} + ' gambar'">0 gambar</td>
                             <td>
-                                <button type="button" class="btn-hapus" data-id="2" data-nama="vaccation" data-gambar="6">
-                                    Hapus
-                                </button>
+                                <form th:action="@{/admin/tag/hapus}" method="post" class="form-hapus-tag">
+                                    <input type="hidden" name="tagId" th:value="${t.id}">
+                                    <button type="submit" class="btn-hapus">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     </tbody>
-
                 </table>
             </div>
 
-            <nav class="paginasi" aria-label="Navigasi Halaman">
-                <span>Menampilkan 1-2 dari 8 Tag</span>
+            <nav class="paginasi" aria-label="Navigasi Halaman" th:if="${totalData > 0}">
+                <span th:text="|Menampilkan ${startRow}-${endRow} dari ${totalData} Tag|">
+                    Menampilkan 1-5 dari 6 Tag
+                </span>
                 <div class="page-links">
-                    <a href="?page=1" class="disabled">Sebelumnya</a>
-                    <a href="?page=1" class="active">1</a>
-                    <a href="?page=2">2</a>
-                    <a href="?page=1">Berikutnya</a>
+                    <a th:href="${currentPage > 1} ? @{/admin/tag(keyword=${keyword}, sort=${sort}, page=${currentPage - 1})} : '#'"
+                    th:classappend="${currentPage <= 1} ? 'disabled'">Sebelumnya</a>
+
+                    <a th:each="i : ${#numbers.sequence(1, totalPages)}"
+                    th:href="@{/admin/tag(keyword=${keyword}, sort=${sort}, page=${i})}"
+                    th:text="${i}"
+                    th:classappend="${i == currentPage} ? 'active'">1</a>
+
+                    <a th:href="${currentPage < totalPages} ? @{/admin/tag(keyword=${keyword}, sort=${sort}, page=${currentPage + 1})} : '#'"
+                    th:classappend="${currentPage >= totalPages} ? 'disabled'">Berikutnya</a>
                 </div>
             </nav>
-
         </main>
 
-        <dialog id="modal-hapus" class="modal-box">
-            <h3>Hapus Tag?</h3>
-            <p id="teks-konfirmasi">Tag akan dilepas dari gambar. Gambar tidak ikut dihapus</p>
-
-            <div class="modal-actions">
-                <button type="button" id="btn-batal" class="btn-secondary">Batal</button>
-
-                <form id="form-hapus" action="/admin/tag/hapus" method="post">
-                    <input type="hidden" name="tagId" id="input-tag-id">
-                    <button type="submit" class="btn-danger">Ya, Hapus Tag</button>
-                </form>
-            </div>
-        </dialog>
-
-        <script src="/js/admin-tag.js"></script>
+        <script th:src="@{/js/admin-tag.js}"></script>
     </body>
+    
 </html>
