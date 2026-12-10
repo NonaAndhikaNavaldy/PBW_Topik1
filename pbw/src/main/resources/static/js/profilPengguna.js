@@ -341,7 +341,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("sortOrder").addEventListener("change", applyFilter);
 
   document.getElementById("btnOpenUploadNav").addEventListener("click", () => openFormModal("add"));
-  document.getElementById("tabUpload").addEventListener("click", () => openFormModal("add"));
   document.getElementById("tabPhotos").addEventListener("click", () => switchTab("photos"));
   document.getElementById("tabAbout").addEventListener("click", () => switchTab("about"));
   document.getElementById("btnLogout").addEventListener("click", () => {
