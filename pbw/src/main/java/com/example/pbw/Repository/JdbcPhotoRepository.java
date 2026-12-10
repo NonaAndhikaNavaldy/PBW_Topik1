@@ -108,4 +108,27 @@ public class JdbcPhotoRepository implements PhotoRepository {
 
         return photos;
     }
+
+    @Override
+    public List<Photo> findById(long userId) {
+        String sql = "SELECT p.id, p.title, p.author_username, p.image_path "
+            + "FROM photos p "
+            + "JOIN users u ON p.author_username = u.username "
+            + "WHERE u.iduser = ? "
+            + "ORDER BY p.id DESC";
+
+    List<Photo> photos = jdbcTemplate.query(sql, photoRowMapper, userId);
+
+    String tagSql = "SELECT tg.nama_tag FROM photo_tags pt "
+            + "JOIN tags tg ON pt.tag_id = tg.id "
+            + "WHERE pt.photo_id = ? ORDER BY tg.nama_tag ASC";
+
+    for (int i = 0; i < photos.size(); i++) {
+        Photo p = photos.get(i);
+        List<String> photoTags = jdbcTemplate.queryForList(tagSql, String.class, p.getId());
+        p.setTags(photoTags);
+    }
+
+    return photos;
+    }
 }

@@ -100,4 +100,22 @@ public class PageController {
         model.addAttribute("users", userRepository.findAll());
         return "admin/pengguna";
     }
+
+    @GetMapping("/profil")
+    public String profilPengguna(HttpSession session, Model model) {
+        User currentUser = (User) session.getAttribute("user");
+        if(currentUser == null){
+            return "redirect:/login";
+        }
+
+        User userFromDb = userRepository.findById(currentUser.getIdUser()).orElse(currentUser);
+        session.setAttribute("user", userFromDb);
+
+        List<Photo> userPhotos = photoRepository.findById(userFromDb.getIdUser());
+
+        model.addAttribute("user", userFromDb);
+        model.addAttribute("photos", userPhotos);
+        return "profilPengguna";
+    }
+    
 }
