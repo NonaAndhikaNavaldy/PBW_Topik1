@@ -45,4 +45,15 @@ public class JdbcUserRepository implements UserRepository {
             rs.getString("role")
         );
     }
+
+    @Override
+    public Optional<User> findById(Long id) {
+        if (id == null) {
+            return Optional.empty();
+        }
+        String sql = "SELECT * FROM users WHERE iduser = ?";
+        List<User> results = jdbcTemplate.query(sql, this::mapRowToUser, id);
+        return results.isEmpty() ? Optional.empty() : Optional.of(results.get(0));
+    }
+
 }

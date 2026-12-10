@@ -36,15 +36,17 @@
       <div class="profile-info">
         <img
           src="../static/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg"
-          alt="Avatar Nadia Putri"
+          th:src="@{/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg}"
+          alt="Avatar Pengguna"
+          th:alt="${'Avatar ' + user.name}"
           class="avatar"
         />
         <div class="profile-text">
-          <h1>Nadia Putri</h1>
-          <div class="profile-username">@nadia.putri</div>
+          <h1 th:text="${user.name}">Nama Pengguna</h1>
+          <div class="profile-username" th:text="${'@' + user.username}">@username</div>
         </div>
       </div>
-      <div class="photo-count-badge" id="heroPhotoCount">3 foto</div>
+      <div class="photo-count-badge" id="heroPhotoCount" th:text="${#lists.size(photos) + ' foto'}">0 foto</div>
     </div>
   </section>
 
@@ -53,7 +55,7 @@
     <div class="tabs-container">
       <div class="tabs-left">
         <button type="button" class="tab-btn active" id="tabPhotos">Foto saya</button>
-        <button type="button" class="tab-btn" id="tabAbout">Tentang</button>
+        <button type="button" class="tab-btn" id="tabAbout">Tentang Saya</button>
       </div>
     </div>
   </nav>
@@ -64,7 +66,7 @@
     <div id="sectionPhotos">
       <div class="toolbar">
         <div class="sort-group">
-          <span id="toolbarPhotoCount">3 gambar milikmu</span>
+          <span id="toolbarPhotoCount" th:text="${#lists.size(photos) + ' gambar milikmu'}">0 gambar milikmu</span>
           <select id="sortOrder" class="sort-select">
             <option value="newest">Terbaru </option>
             <option value="oldest">Terlama </option>
@@ -80,15 +82,15 @@
       <h3>Informasi Pengguna</h3>
       <div class="about-row">
         <span class="about-label">Nama Lengkap</span>
-        <span class="about-value">Nadia Putri</span>
+        <span class="about-value" th:text="${user.name}">Nama Pengguna</span>
       </div>
       <div class="about-row">
         <span class="about-label">Username</span>
-        <span class="about-value">@nadia.putri</span>
+        <span class="about-value" th:text="${'@' + user.username}">@username</span>
       </div>
       <div class="about-row">
         <span class="about-label">Role</span>
-        <span class="about-value">Pengguna</span>
+        <span class="about-value" th:text="${user.role}">Pengguna</span>
       </div>
       <div class="about-row">
         <span class="about-label">Bio</span>
@@ -157,7 +159,11 @@
       </form>
     </div>
   </div>
-
+  <script th:inline="javascript">
+    window.INITIAL_PHOTOS = /*[[${photos}]]*/ [];
+    window.CURRENT_USER_ID = /*[[${user.idUser}]]*/ null;
+    window.CURRENT_USERNAME = /*[[${user.username}]]*/ "";
+  </script>
   <script th:src="@{/js/profilPengguna.js}" src="../static/js/profilPengguna.js"></script>
 </body>
 </html>
