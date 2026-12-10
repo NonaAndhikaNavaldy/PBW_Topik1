@@ -28,7 +28,10 @@ let deleteTargetId = null;
 let editTargetId = null;
 
 function syncSearch(val) {
-  document.getElementById("localSearch").value = val;
+  const globalInput = document.getElementById("globalSearch");
+  if (globalInput && globalInput.value !== val) {
+    globalInput.value = val;
+  }
   applyFilter();
 }
 
@@ -44,7 +47,8 @@ function closeAllActionMenus() {
 }
 
 function renderGallery() {
-  const keyword = document.getElementById("localSearch").value.trim().toLowerCase();
+  const globalSearchEl = document.getElementById("globalSearch");
+  const keyword = (globalSearchEl ? globalSearchEl.value : "").trim().toLowerCase();
   const sortOrder = document.getElementById("sortOrder").value;
 
   let filtered = photos.filter((item) => {
@@ -328,10 +332,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("globalSearch").addEventListener("input", (e) => {
     syncSearch(e.target.value);
   });
-  document.getElementById("localSearch").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") applyFilter();
+  document.getElementById("globalSearch").addEventListener("keydown", (e) => {
+    if (e.key === "Enter"){
+      e.preventDefault();
+      applyFilter();
+    };
   });
-  document.getElementById("btnSearch").addEventListener("click", applyFilter);
   document.getElementById("sortOrder").addEventListener("change", applyFilter);
 
   document.getElementById("btnOpenUploadNav").addEventListener("click", () => openFormModal("add"));

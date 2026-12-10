@@ -1,10 +1,11 @@
 package com.example.pbw.repository;
 
-import com.example.pbw.model.Photo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+
+import com.example.pbw.model.Photo;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

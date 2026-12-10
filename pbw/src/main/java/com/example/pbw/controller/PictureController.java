@@ -13,10 +13,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.example.pbw.Model.Picture;
-import com.example.pbw.Service.PictureService;
+import com.example.pbw.model.Picture;
+import com.example.pbw.service.PictureService;
 
-@Controller
+// @Controller
 public class PictureController {
 	private static final int PAGE_SIZE = 9;
 	private static final List<String> AVAILABLE_TAGS = List.of("sunset", "vacation", "nature", "travel", "city", "food", "portrait", "daily");

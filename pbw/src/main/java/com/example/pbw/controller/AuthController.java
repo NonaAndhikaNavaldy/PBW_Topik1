@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.pbw.dto.RegisterDto;
-import com.example.pbw.Model.User;
-import com.example.pbw.Service.UserService;
+import com.example.pbw.model.User;
+import com.example.pbw.service.UserService;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
