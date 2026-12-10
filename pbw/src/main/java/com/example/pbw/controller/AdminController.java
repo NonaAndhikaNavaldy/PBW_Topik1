@@ -11,11 +11,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.example.pbw.model.User;
-import com.example.pbw.repository.AdminRepository;
 import com.example.pbw.dto.TagAdminDto;
 import com.example.pbw.dto.TagStatistikDto;
 import com.example.pbw.dto.UserAdminDto;
+import com.example.pbw.model.User;
+import com.example.pbw.repository.AdminRepository;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -41,11 +41,6 @@ public class AdminController {
         return false;
     }
 
-    
-    @GetMapping("/users")
-    public String redirectUsers() {
-        return "redirect:/admin/pengguna";
-    }
 
     
 
