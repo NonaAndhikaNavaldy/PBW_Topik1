@@ -14,7 +14,7 @@
 <body>
 
     <div class="top-bar">
-        <p>Bingkai momen. Simpan cerita. &bull; Galeri bersama untuk setiap sudut pandang.</p>
+        <p>Bingkai momen. Simpan cerita. &bull; bersama untuk setiap sudut pandang.</p>
     </div>
 
     <header class="navbar">
@@ -28,9 +28,6 @@
         </div>
 
         <div class="nav-right">
-            <form th:action="@{/explore}" action="/explore" method="get" class="nav-search">
-                <input type="text" name="keyword" placeholder="Cari foto">
-            </form>
             <a th:if="${user != null}" th:href="@{/logout}" href="/logout" class="nav-login">KELUAR</a>
             <a th:unless="${user != null}" th:href="@{/login}" href="/login" class="nav-login">MASUK</a>
             <a th:unless="${user != null}" th:href="@{/register}" href="/register" class="btn-daftar">DAFTAR</a>
@@ -126,16 +123,9 @@
 
     <footer class="footer">
         <p>&copy; 2026 Bingkai Sunyi</p>
-        <div class="footer-links">
-            <a href="#tentang">Tentang kami</a>
-            <a th:href="@{/explore}" href="/explore">Galeri</a>
-            <a href="#cara">Panduan komunitas</a>
-            <a href="#">Privasi</a>
-        </div>
     </footer>
 
-    <script th:src="@{/js/beranda.js}" src="/js/beranda.js"></script>
-
+    <script th:src="@{/js/beranda/beranda.js}" src="/js/beranda/beranda.js"></script>
 </body>
 
 </html>

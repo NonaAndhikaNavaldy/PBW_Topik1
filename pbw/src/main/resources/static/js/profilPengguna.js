@@ -1,26 +1,10 @@
-let photos = [
-  {
-    id: 1,
-    desc: "Senja di tepi laut",
-    tags: ["sunset", "vacation"],
-    url: "../static/image/sean-oulashin-KMn4VEeEPR8-unsplash.jpg",
-    createdAt: 3
-  },
-  {
-    id: 2,
-    desc: "Sudut kota yang tenang",
-    tags: ["city", "architecture"],
-    url: "../static/image/Jakarta.png",
-    createdAt: 2
-  },
-  {
-    id: 3,
-    desc: "Langit pulang",
-    tags: ["sunset", "vacation"],
-    url: "../static/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg",
-    createdAt: 1
-  }
-];
+let photos = (window.INITIAL_PHOTOS || []).map((p) => ({
+  id: p.id,
+  desc: p.title,
+  tags: p.tags || [],
+  url: p.imagePath,
+  createdAt: p.id
+}));
 
 let currentPage = 1;
 const itemsPerPage = 6;
@@ -333,7 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
     syncSearch(e.target.value);
   });
   document.getElementById("globalSearch").addEventListener("keydown", (e) => {
-    if (e.key === "Enter"){
+    if (e.key === "Enter") {
       e.preventDefault();
       applyFilter();
     };
@@ -344,8 +328,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("tabPhotos").addEventListener("click", () => switchTab("photos"));
   document.getElementById("tabAbout").addEventListener("click", () => switchTab("about"));
   document.getElementById("btnLogout").addEventListener("click", () => {
-  window.location.href = "/logout";
-});
+    window.location.href = "/logout";
+  });
 
   document.getElementById("btnCancelDelete").addEventListener("click", closeDeleteModal);
   document.getElementById("btnConfirmDelete").addEventListener("click", confirmDelete);

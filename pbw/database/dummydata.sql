@@ -41,3 +41,4 @@ INSERT INTO photo_tags (photo_id, tag_id) VALUES
 (4, 4), (4, 5),         
 (5, 3), (5, 2),         
 (6, 5), (6, 4);
+

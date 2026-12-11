@@ -10,6 +10,9 @@ body {
     background-color: #ffffff;
     color: #131B2B;
     line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 a {
@@ -19,19 +22,20 @@ a {
 
 /* Navbar Utama Gelap */
 .navbar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 460px) 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 20px;
-    padding: 14px 48px;
+    padding: 14px clamp(20px, 4vw, 48px);
     background-color: #131B2B;
     color: #ffffff;
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 10;
 }
 
 .nav-left {
+    justify-self: start;
     display: flex;
     align-items: center;
     gap: 28px;
@@ -57,8 +61,8 @@ a {
 }
 
 .nav-search {
-    flex: 1;
-    max-width: 460px;
+    justify-self: center;
+    width: 100%;
 }
 
 .nav-search input[type="text"] {
@@ -83,6 +87,7 @@ a {
 }
 
 .nav-right {
+    justify-self: end;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -93,6 +98,11 @@ a {
     font-size: 13px;
     font-weight: 500;
     color: #e6f0f4;
+}
+
+.nav-user:hover {
+    color: #ffffff;
+    text-decoration: underline;
 }
 
 .nav-login {
@@ -120,7 +130,7 @@ a {
     display: flex;
     align-items: center;
     gap: 28px;
-    padding: 0 48px;
+    padding: 0 clamp(20px, 4vw, 48px);
     background-color: #ffffff;
     border-bottom: 1px solid #e5eaee;
 }
@@ -143,9 +153,10 @@ a {
 
 /* Konten Utama Explore */
 .explore-page {
+    flex: 1;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 36px 48px 56px;
+    padding: 36px clamp(20px, 4vw, 48px) 56px;
 }
 
 .explore-header {
@@ -162,7 +173,7 @@ a {
 }
 
 .explore-title-row h1 {
-    font-size: 32px;
+    font-size: clamp(26px, 3.5vw, 32px);
     font-weight: 700;
     letter-spacing: -0.025em;
     color: #131B2B;
@@ -349,12 +360,10 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    background: linear-gradient(
-        to top,
-        rgba(14, 22, 29, 0.86) 0%,
-        rgba(14, 22, 29, 0.28) 52%,
-        transparent 100%
-    );
+    background: linear-gradient(to top,
+            rgba(14, 22, 29, 0.86) 0%,
+            rgba(14, 22, 29, 0.28) 52%,
+            transparent 100%);
 }
 
 .kartu-judul {
@@ -455,26 +464,13 @@ a {
 
 /* Footer */
 .footer {
-    background-color: #ffffff;
+    margin-top: auto;
+    background-color: #131B2B;
     border-top: 1px solid #e5eaee;
     color: #6b7d89;
-    padding: 20px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+    padding: 20px clamp(20px, 4vw, 48px);
     font-size: 11px;
-}
-
-.footer-links {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.footer-links a:hover {
-    color: #131B2B;
+    text-align: left;
 }
 
 /* Responsif */
@@ -484,13 +480,14 @@ a {
     }
 
     .nav-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
         max-width: 100%;
-        order: 3;
-        flex-basis: 100%;
     }
 }
 
 @media (max-width: 600px) {
+
     .navbar,
     .sub-nav,
     .explore-page,

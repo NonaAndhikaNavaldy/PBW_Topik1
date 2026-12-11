@@ -18,7 +18,7 @@ import java.util.List;
 @Controller
 public class PageController {
 
-    @Autowired 
+    @Autowired
     private UserRepository userRepository;
 
     @Autowired
@@ -40,18 +40,17 @@ public class PageController {
             @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "terbaru") String sort,
             HttpSession session,
-            Model model
-    ) {
+            Model model) {
         List<String> activeTags = new ArrayList<String>();
-        if(tag != null){
-            for(int i = 0; i < tag.size(); i++){
+        if (tag != null) {
+            for (int i = 0; i < tag.size(); i++) {
                 String item = tag.get(i);
-                if(item != null && !item.isBlank()){
+                if (item != null && !item.isBlank()) {
                     activeTags.add(item.trim());
                 }
             }
         }
-        
+
         int pageSize = 6;
         int requestedPage = page;
         if (requestedPage < 1) {
@@ -84,16 +83,17 @@ public class PageController {
         model.addAttribute("tag", tag);
         model.addAttribute("keyword", keyword);
         model.addAttribute("sort", sort);
+        model.addAttribute("allTags", photoRepository.findAllTagNames());
         return "explore";
     }
 
     @GetMapping("/admin/users")
     public String adminUsers(HttpSession session, Model model) {
         User currentUser = (User) session.getAttribute("user");
-        if(currentUser == null) {
+        if (currentUser == null) {
             return "redirect:/login";
         }
-        if(!"ADMIN".equalsIgnoreCase(currentUser.getRole())) {
+        if (!"ADMIN".equalsIgnoreCase(currentUser.getRole())) {
             return "redirect:/";
         }
         model.addAttribute("user", currentUser);
@@ -101,21 +101,17 @@ public class PageController {
         return "admin/pengguna";
     }
 
-    @GetMapping("/profil")
-    public String profilPengguna(HttpSession session, Model model) {
-        User currentUser = (User) session.getAttribute("user");
-        if(currentUser == null){
-            return "redirect:/login";
+    @GetMapping("/detail-foto")
+    public String detailFoto(@RequestParam long id, HttpSession session, Model model) {
+        Photo photo = photoRepository.findPhotoById(id).orElse(null);
+        if (photo == null) {
+            return "redirect:/explore";
         }
-
-        User userFromDb = userRepository.findById(currentUser.getIdUser()).orElse(currentUser);
-        session.setAttribute("user", userFromDb);
-
-        List<Photo> userPhotos = photoRepository.findById(userFromDb.getIdUser());
-
-        model.addAttribute("user", userFromDb);
-        model.addAttribute("photos", userPhotos);
-        return "profilPengguna";
+        model.addAttribute("photo", photo);
+        Object currentUser = session.getAttribute("user");
+        if (currentUser != null) {
+            model.addAttribute("user", currentUser);
+        }
+        return "detail-foto";
     }
-    
 }
