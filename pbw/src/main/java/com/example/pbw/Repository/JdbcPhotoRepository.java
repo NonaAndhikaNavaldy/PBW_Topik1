@@ -11,6 +11,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class JdbcPhotoRepository implements PhotoRepository {
@@ -112,23 +113,43 @@ public class JdbcPhotoRepository implements PhotoRepository {
     @Override
     public List<Photo> findById(long userId) {
         String sql = "SELECT p.id, p.title, p.author_username, p.image_path "
-            + "FROM photos p "
-            + "JOIN users u ON p.author_username = u.username "
-            + "WHERE u.iduser = ? "
-            + "ORDER BY p.id DESC";
+                + "FROM photos p "
+                + "JOIN users u ON p.author_username = u.username "
+                + "WHERE u.iduser = ? "
+                + "ORDER BY p.id DESC";
 
-    List<Photo> photos = jdbcTemplate.query(sql, photoRowMapper, userId);
+        List<Photo> photos = jdbcTemplate.query(sql, photoRowMapper, userId);
 
-    String tagSql = "SELECT tg.nama_tag FROM photo_tags pt "
-            + "JOIN tags tg ON pt.tag_id = tg.id "
-            + "WHERE pt.photo_id = ? ORDER BY tg.nama_tag ASC";
+        String tagSql = "SELECT tg.nama_tag FROM photo_tags pt "
+                + "JOIN tags tg ON pt.tag_id = tg.id "
+                + "WHERE pt.photo_id = ? ORDER BY tg.nama_tag ASC";
 
-    for (int i = 0; i < photos.size(); i++) {
-        Photo p = photos.get(i);
-        List<String> photoTags = jdbcTemplate.queryForList(tagSql, String.class, p.getId());
-        p.setTags(photoTags);
+        for (int i = 0; i < photos.size(); i++) {
+            Photo p = photos.get(i);
+            List<String> photoTags = jdbcTemplate.queryForList(tagSql, String.class, p.getId());
+            p.setTags(photoTags);
+        }
+
+        return photos;
     }
 
-    return photos;
+    @Override
+    public Optional<Photo> findPhotoById(long id) {
+        String sql = "SELECT id, title, author_username, image_path FROM photos WHERE id = ?";
+        List<Photo> list = jdbcTemplate.query(sql, photoRowMapper, id);
+        if (list.isEmpty()) {
+            return Optional.empty();
+        }
+        Photo photo = list.get(0);
+        String tagSql = "SELECT tg.nama_tag FROM photo_tags pt "
+                + "JOIN tags tg ON pt.tag_id = tg.id "
+                + "WHERE pt.photo_id = ? ORDER BY tg.nama_tag ASC";
+        photo.setTags(jdbcTemplate.queryForList(tagSql, String.class, id));
+        return Optional.of(photo);
+    }
+
+    @Override
+    public List<String> findAllTagNames() {
+        return jdbcTemplate.queryForList("SELECT nama_tag FROM tags ORDER BY nama_tag ASC", String.class);
     }
 }

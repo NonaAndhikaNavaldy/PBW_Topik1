@@ -16,7 +16,6 @@
     <header class="navbar">
         <div class="nav-left">
             <a th:href="@{/}" href="/" class="brand">Bingkai Sunyi</a>
-            <a th:href="@{/explore}" href="/explore" class="nav-link-top">Galeri</a>
         </div>
 
         <form th:action="@{/explore}" action="/explore" method="get" class="nav-search">
@@ -25,9 +24,8 @@
         </form>
 
         <div class="nav-right">
-            <span class="nav-user" th:if="${user != null}" th:text="${user.name}"></span>
+            <a th:if="${user != null}" th:href="@{/profil}" href="/profil" class="nav-user" th:text="${user.name}"></a>
             <a th:href="@{/upload}" href="/upload" class="btn-daftar" th:if="${user != null}">+ Unggah</a>
-
             <a th:href="@{/login}" href="/login" class="nav-login" th:unless="${user != null}">Masuk</a>
             <a th:href="@{/register}" href="/register" class="btn-daftar" th:unless="${user != null}">Daftar</a>
         </div>
@@ -65,30 +63,10 @@
                                 th:checked="${tag != null and #lists.contains(tag, 'sunset')}">
                             sunset
                         </label>
-                        <label class="tag-option">
-                            <input type="checkbox" name="tag" value="vacation"
-                                th:checked="${tag != null and #lists.contains(tag, 'vacation')}">
-                            vacation
-                        </label>
-                        <label class="tag-option">
-                            <input type="checkbox" name="tag" value="nature"
-                                th:checked="${tag != null and #lists.contains(tag, 'nature')}">
-                            nature
-                        </label>
-                        <label class="tag-option">
-                            <input type="checkbox" name="tag" value="city"
-                                th:checked="${tag != null and #lists.contains(tag, 'city')}">
-                            city
-                        </label>
-                        <label class="tag-option">
-                            <input type="checkbox" name="tag" value="daily"
-                                th:checked="${tag != null and #lists.contains(tag, 'daily')}">
-                            daily
-                        </label>
-                        <label class="tag-option">
-                            <input type="checkbox" name="tag" value="potret"
-                                th:checked="${tag != null and #lists.contains(tag, 'potret')}">
-                            potret
+                        <label class="tag-option" th:each="t : ${allTags}">
+                            <input type="checkbox" name="tag" th:value="${t}"
+                                th:checked="${tag != null and #lists.contains(tag, t)}">
+                            <span th:text="${t}"></span>
                         </label>
                         <button type="submit" class="btn-terapkan-tag">Terapkan</button>
                         <a th:href="@{/explore(keyword=${keyword}, sort=${sort})}" href="/explore"
@@ -162,11 +140,6 @@
     <footer class="footer">
         <p>&copy; 2026 Bingkai Sunyi</p>
         <div class="footer-links">
-            <a href="/#tentang">Tentang kami</a>
-            <a th:href="@{/explore}" href="/explore">Galeri</a>
-            <a href="/#cara">Panduan komunitas</a>
-            <a href="#">Privasi</a>
-        </div>
     </footer>
 
     <script>
