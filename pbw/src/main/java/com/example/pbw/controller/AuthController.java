@@ -76,7 +76,7 @@ public class AuthController {
         if(user != null) {
             session.setAttribute("user", user);
             if("ADMIN".equalsIgnoreCase(user.getRole())) {
-                return "redirect:/admin/users";
+                return "redirect:/admin/pengguna";
             }
             return "redirect:/explore";
         } else {
