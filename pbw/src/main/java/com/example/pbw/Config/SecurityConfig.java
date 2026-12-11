@@ -1,4 +1,4 @@
-package com.example.pbw.Config;
+package com.example.pbw.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
