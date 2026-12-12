@@ -58,6 +58,7 @@ public class AdminController {
             return "redirect:/login";
         }
 
+        keyword = keyword.trim();
         int totalData = adminRepo.countUsers(keyword);
         int totalPages = Math.max(1, (int) Math.ceil((double) totalData / PAGE_SIZE));
         int currentPage = Math.min(Math.max(1, page), totalPages);
@@ -109,6 +110,7 @@ public class AdminController {
             return "redirect:/login";
         }
 
+        keyword = keyword.trim();
         int totalData = adminRepo.countTags(keyword);
         int totalPages = Math.max(1, (int) Math.ceil((double) totalData / PAGE_SIZE));
         int currentPage = Math.min(Math.max(1, page), totalPages);
