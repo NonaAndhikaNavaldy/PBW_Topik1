@@ -7,13 +7,21 @@ import com.example.pbw.repository.UserRepository;
 
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class PageController {
@@ -23,6 +31,45 @@ public class PageController {
 
     @Autowired
     private PhotoRepository photoRepository;
+
+    public static class PhotoRequest {
+        private Long id;
+        private String title;
+        private String imagePath;
+        private List<String> tags;
+
+        public Long getId() {
+            return id;
+        }
+
+        public void setId(Long id) {
+            this.id = id;
+        }
+
+        public String getTitle() {
+            return title;
+        }
+
+        public void setTitle(String title) {
+            this.title = title;
+        }
+
+        public String getImagePath() {
+            return imagePath;
+        }
+
+        public void setImagePath(String imagePath) {
+            this.imagePath = imagePath;
+        }
+
+        public List<String> getTags() {
+            return tags;
+        }
+
+        public void setTags(List<String> tags) {
+            this.tags = tags;
+        }
+    }
 
     @GetMapping("/")
     public String beranda(HttpSession session, Model model) {
@@ -85,6 +132,119 @@ public class PageController {
         model.addAttribute("sort", sort);
         model.addAttribute("allTags", photoRepository.findAllTagNames());
         return "explore";
+    }
+
+    @GetMapping("/profil")
+    public String profilPengguna(HttpSession session, Model model) {
+        // Ambil user dari session; jika belum login arahkan ke /login
+        User currentUser = (User) session.getAttribute("user");
+        if (currentUser == null) {
+            return "redirect:/login";
+        }
+
+        // Ambil data user terbaru dari database agar nama/role selalu sinkron
+        User userFromDb = userRepository.findById(currentUser.getIdUser()).orElse(currentUser);
+        session.setAttribute("user", userFromDb);
+
+        // Ambil daftar foto milik user yang sedang login
+        List<Photo> userPhotos = photoRepository.findById(userFromDb.getIdUser());
+
+        model.addAttribute("user", userFromDb);
+        model.addAttribute("photos", userPhotos);
+        return "profilPengguna";
+    }
+
+    @PostMapping("/api/profil/foto")
+    @ResponseBody
+    public ResponseEntity<?> simpanFotoProfil(@RequestBody PhotoRequest req, HttpSession session) {
+        // Validasi sesi login pengguna
+        User currentUser = (User) session.getAttribute("user");
+        if (currentUser == null) {
+            Map<String, Object> err = new HashMap<String, Object>();
+            err.put("message", "Sesi login tidak ditemukan. Silakan login kembali.");
+            return ResponseEntity.status(401).body(err);
+        }
+
+        // Validasi judul/deskripsi foto tidak boleh kosong
+        if (req == null || req.getTitle() == null || req.getTitle().isBlank()) {
+            Map<String, Object> err = new HashMap<String, Object>();
+            err.put("message", "Deskripsi gambar wajib diisi.");
+            return ResponseEntity.badRequest().body(err);
+        }
+
+        String cleanTitle = req.getTitle().trim();
+        List<String> cleanTags = new ArrayList<String>();
+        if (req.getTags() != null) {
+            for (int i = 0; i < req.getTags().size(); i++) {
+                String t = req.getTags().get(i);
+                if (t != null && !t.isBlank()) {
+                    cleanTags.add(t.trim());
+                }
+            }
+        }
+
+        if (req.getId() != null) {
+            // Mode ubah gambar milik pengguna yang sedang login
+            String rawPath = req.getImagePath() != null ? req.getImagePath().trim() : null;
+            boolean ok = photoRepository.updatePhoto(
+                    req.getId(),
+                    currentUser.getUsername(),
+                    cleanTitle,
+                    rawPath,
+                    cleanTags
+            );
+
+            if (!ok) {
+                Map<String, Object> err = new HashMap<String, Object>();
+                err.put("message", "Gambar tidak ditemukan atau bukan milik akun Anda.");
+                return ResponseEntity.status(403).body(err);
+            }
+
+            Map<String, Object> resp = new HashMap<String, Object>();
+            resp.put("id", req.getId());
+            resp.put("title", cleanTitle);
+            resp.put("imagePath", rawPath);
+            resp.put("tags", cleanTags);
+            return ResponseEntity.ok(resp);
+        } else {
+            // Mode unggah gambar baru untuk authorUsername yang sedang login
+            String imgPath = (req.getImagePath() != null && !req.getImagePath().isBlank())
+                    ? req.getImagePath().trim()
+                    : "/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg";
+
+            Photo saved = photoRepository.savePhoto(
+                    cleanTitle,
+                    currentUser.getUsername(),
+                    imgPath,
+                    cleanTags
+            );
+            return ResponseEntity.ok(saved);
+        }
+    }
+
+    @DeleteMapping("/api/profil/foto/{id}")
+    @ResponseBody
+    public ResponseEntity<?> hapusFotoProfil(@PathVariable("id") long id, HttpSession session) {
+        // Pastikan pengguna sudah login sebelum menghapus foto
+        User currentUser = (User) session.getAttribute("user");
+        if (currentUser == null) {
+            Map<String, Object> err = new HashMap<String, Object>();
+            err.put("message", "Sesi login tidak ditemukan. Silakan login kembali.");
+            return ResponseEntity.status(401).body(err);
+        }
+
+        // Hapus foto hanya jika milik username yang sedang login
+        boolean deleted = photoRepository.deletePhoto(id, currentUser.getUsername());
+        if (!deleted) {
+            Map<String, Object> err = new HashMap<String, Object>();
+            err.put("message", "Gambar tidak ditemukan atau bukan milik akun Anda.");
+            return ResponseEntity.status(404).body(err);
+        }
+
+        Map<String, Object> resp = new HashMap<String, Object>();
+        resp.put("deleted", true);
+        resp.put("id", id);
+        return ResponseEntity.ok(resp);
     }
 
     @GetMapping("/admin/users")

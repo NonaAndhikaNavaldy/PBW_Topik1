@@ -13,6 +13,16 @@ const itemsPerPage = 6;
 let deleteTargetId = null;
 let editTargetId = null;
 
+function getCsrfHeaders() {
+  const tokenMeta = document.querySelector('meta[name="_csrf"]');
+  const headerMeta = document.querySelector('meta[name="_csrf_header"]');
+  const headers = {};
+  if (tokenMeta && headerMeta && tokenMeta.content && headerMeta.content) {
+    headers[headerMeta.content] = tokenMeta.content;
+  }
+  return headers;
+}
+
 function syncSearch(val) {
   const globalInput = document.getElementById("globalSearch");
   if (globalInput && globalInput.value !== val) {
@@ -218,11 +228,29 @@ function closeDeleteModal() {
   document.getElementById("deleteModal").classList.remove("show");
 }
 
-function confirmDelete() {
-  if (deleteTargetId !== null) {
-    photos = photos.filter((p) => p.id !== deleteTargetId);
+async function confirmDelete() {
+  if (deleteTargetId === null) return;
+
+  const targetId = deleteTargetId;
+  try {
+    const res = await fetch(`/api/profil/foto/${targetId}`, {
+      method: "DELETE",
+      headers: {
+        ...getCsrfHeaders()
+      }
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      alert(err.message || "Gagal menghapus gambar.");
+      return;
+    }
+
+    photos = photos.filter((p) => p.id !== targetId);
     closeDeleteModal();
     renderGallery();
+  } catch (error) {
+    alert("Terjadi kesalahan jaringan saat menghapus gambar.");
   }
 }
 
@@ -284,33 +312,66 @@ function handleSavePhoto(e) {
     return;
   }
 
-  const saveWithFinalUrl = (finalUrl) => {
-    if (editTargetId !== null) {
-      const idx = photos.findIndex((p) => p.id === editTargetId);
-      if (idx !== -1) {
-        photos[idx].desc = desc;
-        photos[idx].tags = selectedTags;
-        if (finalUrl) photos[idx].url = finalUrl;
-      }
-    } else {
-      photos.unshift({
-        id: Date.now(),
-        desc,
-        tags: selectedTags,
-        url: finalUrl || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-        createdAt: Date.now()
+  const submitToBackend = async (finalUrl) => {
+    const payload = {
+      id: editTargetId,
+      title: desc,
+      imagePath: finalUrl || "",
+      tags: selectedTags
+    };
+
+    try {
+      const res = await fetch("/api/profil/foto", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...getCsrfHeaders()
+        },
+        body: JSON.stringify(payload)
       });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        alert(err.message || "Gagal menyimpan gambar ke database.");
+        return;
+      }
+
+      const saved = await res.json();
+
+      if (editTargetId !== null) {
+        const idx = photos.findIndex((p) => p.id === editTargetId);
+        if (idx !== -1) {
+          photos[idx].desc = saved.title || desc;
+          photos[idx].tags = saved.tags || selectedTags;
+          if (saved.imagePath) {
+            photos[idx].url = saved.imagePath;
+          } else if (finalUrl) {
+            photos[idx].url = finalUrl;
+          }
+        }
+      } else {
+        photos.unshift({
+          id: saved.id,
+          desc: saved.title || desc,
+          tags: saved.tags || selectedTags,
+          url: saved.imagePath || finalUrl,
+          createdAt: Number(saved.id) || Date.now()
+        });
+      }
+
+      closeFormModal();
+      renderGallery();
+    } catch (error) {
+      alert("Terjadi kesalahan jaringan saat menyimpan gambar.");
     }
-    closeFormModal();
-    renderGallery();
   };
 
   if (fileInput.files && fileInput.files[0]) {
     const reader = new FileReader();
-    reader.onload = (ev) => saveWithFinalUrl(ev.target.result);
+    reader.onload = (ev) => submitToBackend(ev.target.result);
     reader.readAsDataURL(fileInput.files[0]);
   } else {
-    saveWithFinalUrl(urlInput);
+    submitToBackend(urlInput);
   }
 }
 

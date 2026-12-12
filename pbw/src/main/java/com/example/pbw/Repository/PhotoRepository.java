@@ -13,4 +13,8 @@ public interface PhotoRepository {
     List<Photo> findById(long userId);
     Optional<Photo> findPhotoById(long id);
     List<String> findAllTagNames();
+
+    Photo savePhoto(String title, String authorUsername, String imagePath, List<String> tags);
+    boolean updatePhoto(long photoId, String authorUsername, String title, String imagePath, List<String> tags);
+    boolean deletePhoto(long photoId, String authorUsername);
 }
