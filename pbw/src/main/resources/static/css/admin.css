@@ -43,7 +43,7 @@ body {
     font-weight: 600;
 }
 
-/* 3. Wadah Utama & Judul */
+
 .container {
     max-width: 960px;
     margin: 2rem auto;
@@ -119,7 +119,7 @@ th { background: #f8fafc; font-size: 0.85rem; }
 .modal-box p { margin: 0.75rem 0 1.25rem; color: #64748b; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
 
-/* 7. Halaman Statistik (Disesuaikan dengan class statistik.html) */
+/* 7. Halaman Statistik  */
 .pageheader:has(.ringkasan-stat) {
     display: flex;
     justify-content: space-between;
