@@ -1,10 +1,12 @@
-let photos = (window.INITIAL_PHOTOS || []).map((p) => ({
-  id: p.id,
-  desc: p.title,
-  tags: p.tags || [],
-  url: p.imagePath,
-  createdAt: p.id
-}));
+let photos = Array.isArray(window.INITIAL_PHOTOS)
+  ? window.INITIAL_PHOTOS.map((p) => ({
+      id: p.id,
+      desc: p.title || "",
+      tags: Array.isArray(p.tags) ? p.tags : [],
+      url: p.imagePath || "",
+      createdAt: Number(p.id) || 0
+    }))
+  : [];
 
 let currentPage = 1;
 const itemsPerPage = 6;
@@ -152,38 +154,42 @@ function renderGallery() {
   }
 
   const infoEl = document.getElementById("paginationInfo");
-  infoEl.textContent =
-    totalItems === 0
-      ? "Menampilkan 0 gambar"
-      : `Menampilkan ${startIndex + 1}–${endIndex} dari ${totalItems} gambar`;
-
-  const controlsEl = document.getElementById("paginationControls");
-  controlsEl.innerHTML = "";
-
-  const prevBtn = document.createElement("button");
-  prevBtn.type = "button";
-  prevBtn.className = "page-btn";
-  prevBtn.textContent = "Sebelumnya";
-  prevBtn.disabled = currentPage === 1;
-  prevBtn.addEventListener("click", () => changePage(currentPage - 1));
-  controlsEl.appendChild(prevBtn);
-
-  for (let i = 1; i <= totalPages; i++) {
-    const pageBtn = document.createElement("button");
-    pageBtn.type = "button";
-    pageBtn.className = i === currentPage ? "page-number active" : "page-number";
-    pageBtn.textContent = String(i);
-    pageBtn.addEventListener("click", () => changePage(i));
-    controlsEl.appendChild(pageBtn);
+  if (infoEl) {
+    infoEl.textContent =
+      totalItems === 0
+        ? "Menampilkan 0 gambar"
+        : `Menampilkan ${startIndex + 1}–${endIndex} dari ${totalItems} gambar`;
   }
 
-  const nextBtn = document.createElement("button");
-  nextBtn.type = "button";
-  nextBtn.className = "page-btn";
-  nextBtn.textContent = "Berikutnya";
-  nextBtn.disabled = currentPage === totalPages;
-  nextBtn.addEventListener("click", () => changePage(currentPage + 1));
-  controlsEl.appendChild(nextBtn);
+  const controlsEl = document.getElementById("paginationControls");
+  if (controlsEl) {
+    controlsEl.innerHTML = "";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "page-btn";
+    prevBtn.textContent = "Sebelumnya";
+    prevBtn.disabled = currentPage === 1;
+    prevBtn.addEventListener("click", () => changePage(currentPage - 1));
+    controlsEl.appendChild(prevBtn);
+
+    for (let i = 1; i <= totalPages; i++) {
+      const pageBtn = document.createElement("button");
+      pageBtn.type = "button";
+      pageBtn.className = i === currentPage ? "page-number active" : "page-number";
+      pageBtn.textContent = String(i);
+      pageBtn.addEventListener("click", () => changePage(i));
+      controlsEl.appendChild(pageBtn);
+    }
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "page-btn";
+    nextBtn.textContent = "Berikutnya";
+    nextBtn.disabled = currentPage === totalPages;
+    nextBtn.addEventListener("click", () => changePage(currentPage + 1));
+    controlsEl.appendChild(nextBtn);
+  }
 }
 
 function changePage(page) {
@@ -320,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Enter") {
       e.preventDefault();
       applyFilter();
-    };
+    }
   });
   document.getElementById("sortOrder").addEventListener("change", applyFilter);
 
@@ -339,4 +345,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("photoForm").addEventListener("submit", handleSavePhoto);
 
   renderGallery();
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("upload") === "1") {
+    switchTab("photos");
+    openFormModal("add");
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }
 });
