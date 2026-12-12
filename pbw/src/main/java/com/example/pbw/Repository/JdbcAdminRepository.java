@@ -41,7 +41,7 @@ public class JdbcAdminRepository implements AdminRepository {
                      "WHERE role = 'PENGGUNA' AND (username ILIKE ? OR name ILIKE ?) " +
                      "ORDER BY " + orderBy + " LIMIT ? OFFSET ?";
 
-        String pola = "%" + keyword + "%";
+        String pola = buatPolaPencarian(keyword);
         return jdbcTemplate.query(sql, this::mapRowToUser, pola, pola, limit, offset);
     }
 
@@ -49,7 +49,7 @@ public class JdbcAdminRepository implements AdminRepository {
     public int countUsers(String keyword){
         String sql = "SELECT COUNT(*) FROM users " +
                      "WHERE role = 'PENGGUNA' AND (username ILIKE ? OR name ILIKE ?)";
-        String pola = "%" + keyword + "%";
+        String pola = buatPolaPencarian(keyword);
         Integer total = jdbcTemplate.queryForObject(sql, Integer.class, pola, pola);
         
         if(total != null){
@@ -92,14 +92,15 @@ public class JdbcAdminRepository implements AdminRepository {
                      "GROUP BY t.id, t.nama_tag " +
                      "ORDER BY " + orderBy + " LIMIT ? OFFSET ?";
 
-        String pola = "%" + keyword + "%";
+        String pola = buatPolaPencarian(keyword);
         return jdbcTemplate.query(sql, this::mapRowToTag, pola, limit, offset);
     }
 
     @Override
     public int countTags(String keyword) {
         String sql = "SELECT COUNT(*) FROM tags WHERE nama_tag ILIKE ?";
-        Integer total = jdbcTemplate.queryForObject(sql, Integer.class, "%" + keyword + "%");
+        String pola = buatPolaPencarian(keyword);
+        Integer total = jdbcTemplate.queryForObject(sql, Integer.class, pola);
         
         if(total != null){
             return total;
@@ -181,5 +182,12 @@ public class JdbcAdminRepository implements AdminRepository {
         return hasil;
     }
     
+    private String buatPolaPencarian(String keyword) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return "%%";
+        } else {
+            return "%" + keyword.trim() + "%";
+        }
+    }
 }
  
