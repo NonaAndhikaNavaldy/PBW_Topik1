@@ -31,6 +31,53 @@ public class JdbcPhotoRepository implements PhotoRepository {
         }
     };
 
+    private void syncPhotoTags(long photoId, List<String> tags) {
+        // hapus relasi tag lama sebelum menyinkronkan tag terbaru
+        jdbcTemplate.update("DELETE FROM photo_tags WHERE photo_id = ?", photoId);
+
+        if (tags == null || tags.isEmpty()) {
+            return;
+        }
+
+        for (int i = 0; i < tags.size(); i++) {
+            String rawTag = tags.get(i);
+            if (rawTag == null || rawTag.isBlank()) {
+                continue;
+            }
+
+            // normalisasi nama tag agar konsisten dengan tabel tags
+            String cleanTag = rawTag.trim().toLowerCase();
+
+            List<Long> existingIds = jdbcTemplate.queryForList(
+                    "SELECT id FROM tags WHERE LOWER(nama_tag) = LOWER(?)",
+                    Long.class,
+                    cleanTag
+            );
+
+            Long tagId;
+            if (!existingIds.isEmpty()) {
+                // gunakan id tag yang sudah ada
+                tagId = existingIds.get(0);
+            } else {
+                // insert tag baru lalu ambil id hasil generate
+                tagId = jdbcTemplate.queryForObject(
+                        "INSERT INTO tags (nama_tag) VALUES (?) RETURNING id",
+                        Long.class,
+                        cleanTag
+                );
+            }
+
+            if (tagId != null) {
+                // hubungkan foto dengan tag di tabel join photo_tags
+                jdbcTemplate.update(
+                        "INSERT INTO photo_tags (photo_id, tag_id) VALUES (?, ?) ON CONFLICT DO NOTHING",
+                        photoId,
+                        tagId
+                );
+            }
+        }
+    }
+
     @Override
     public int countPhotos(List<String> tags, String keyword) {
         String sql = "SELECT COUNT(*) FROM photos p WHERE 1=1";
@@ -151,5 +198,79 @@ public class JdbcPhotoRepository implements PhotoRepository {
     @Override
     public List<String> findAllTagNames() {
         return jdbcTemplate.queryForList("SELECT nama_tag FROM tags ORDER BY nama_tag ASC", String.class);
+    }
+
+    @Override
+    public Photo savePhoto(String title, String authorUsername, String imagePath, List<String> tags) {
+        // insert baris foto baru dan ambil id hasil SERIAL PostgreSQL
+        Long newId = jdbcTemplate.queryForObject(
+                "INSERT INTO photos (title, author_username, image_path) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                title,
+                authorUsername,
+                imagePath
+        );
+
+        long id = 0L;
+        if (newId != null) {
+            id = newId;
+        }
+
+        // simpan relasi tag ke photo_tags
+        syncPhotoTags(id, tags);
+
+        Photo created = new Photo();
+        created.setId(id);
+        created.setTitle(title);
+        created.setAuthorUsername(authorUsername);
+        created.setImagePath(imagePath);
+        if (tags != null) {
+            created.setTags(tags);
+        } else {
+            created.setTags(new ArrayList<String>());
+        }
+        return created;
+    }
+
+    @Override
+    public boolean updatePhoto(long photoId, String authorUsername, String title, String imagePath, List<String> tags) {
+        int updated;
+        if (imagePath != null && !imagePath.isBlank()) {
+            // update judul sekaligus path gambar jika ada path baru
+            updated = jdbcTemplate.update(
+                    "UPDATE photos SET title = ?, image_path = ? WHERE id = ? AND author_username = ?",
+                    title,
+                    imagePath,
+                    photoId,
+                    authorUsername
+            );
+        } else {
+            // pertahankan image_path lama jika imagePath kosong
+            updated = jdbcTemplate.update(
+                    "UPDATE photos SET title = ? WHERE id = ? AND author_username = ?",
+                    title,
+                    photoId,
+                    authorUsername
+            );
+        }
+
+        if (updated == 0) {
+            return false;
+        }
+
+        // sinkronkan ulang tag setelah update foto berhasil
+        syncPhotoTags(photoId, tags);
+        return true;
+    }
+
+    @Override
+    public boolean deletePhoto(long photoId, String authorUsername) {
+        // hapus foto hanya jika milik authorUsername; photo_tags terhapus otomatis via ON DELETE CASCADE
+        int deleted = jdbcTemplate.update(
+                "DELETE FROM photos WHERE id = ? AND author_username = ?",
+                photoId,
+                authorUsername
+        );
+        return deleted > 0;
     }
 }
