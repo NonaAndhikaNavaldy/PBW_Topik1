@@ -151,6 +151,7 @@ public class PageController {
 
         model.addAttribute("user", userFromDb);
         model.addAttribute("photos", userPhotos);
+        model.addAttribute("allTags", photoRepository.findAllTagNames());
         return "profilPengguna";
     }
 

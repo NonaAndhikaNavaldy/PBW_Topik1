@@ -25,7 +25,8 @@
 
         <div class="nav-right">
             <a th:if="${user != null}" th:href="@{/profil}" href="/profil" class="nav-user" th:text="${user.name}"></a>
-            <a th:href="@{/profil(upload='1')}" href="/profil?upload=1" class="btn-daftar" th:if="${user != null}">+ Unggah</a>
+            <a th:href="@{/profil(upload='1')}" href="/profil?upload=1" class="btn-daftar" th:if="${user != null}">+
+                Unggah</a>
             <a th:href="@{/login}" href="/login" class="nav-login" th:unless="${user != null}">Masuk</a>
             <a th:href="@{/register}" href="/register" class="btn-daftar" th:unless="${user != null}">Daftar</a>
         </div>
@@ -57,20 +58,16 @@
                     <span class="filter-note">Foto harus memiliki semua tag pilihan.</span>
 
                     <div class="tag-panel" id="tagPanel">
-                        <label class="tag-option">
-                            <input type="checkbox" name="tag" value="sunset"
-                                th:checked="${tag != null and #lists.contains(tag, 'sunset')}">
-                            sunset
-                        </label>
                         <label class="tag-option" th:each="t : ${allTags}">
                             <input type="checkbox" name="tag" th:value="${t}"
                                 th:checked="${tag != null and #lists.contains(tag, t)}">
                             <span th:text="${t}"></span>
                         </label>
-                        <button type="submit" class="btn-terapkan-tag">Terapkan</button>
-                        <a th:href="@{/explore(keyword=${keyword}, sort=${sort})}" href="/explore"
-                            class="reset-tag">Reset</a>
-                    </div>
+                        <div class="tag-panel-actions">
+                            <button type="submit" class="btn-terapkan-tag">Terapkan</button>
+                            <a th:href="@{/explore(keyword=${keyword}, sort=${sort})}" href="/explore"
+                                class="reset-tag">Reset</a>
+                        </div>
                 </form>
 
                 <form th:action="@{/explore}" action="/explore" method="get" class="sort-form">
