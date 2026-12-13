@@ -1,27 +1,24 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bingkai Sunyi - Profil Pengguna</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/profilPengguna.css}" href="../static/css/profilPengguna.css">
-  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/profilPengguna.css}" href="../static/css/profilPengguna.css">
+
 </head>
+
 <body>
 
   <!-- Navbar -->
   <header class="navbar">
     <div class="nav-left">
       <a href="/explore" class="brand-logo" th:href="@{/explore}">Bingkai Sunyi</a>
-      <input
-        type="text"
-        id="globalSearch"
-        class="nav-search"
-        placeholder="Cari berdasarkan deskripsi gambar..."
-      />
+      <input type="text" id="globalSearch" class="nav-search" placeholder="Cari berdasarkan deskripsi gambar..." />
     </div>
     <div class="nav-right">
       <!-- <div class="user-dropdown">Nadia</div> -->
@@ -34,13 +31,9 @@
   <section class="hero-banner">
     <div class="hero-content">
       <div class="profile-info">
-        <img
-          src="../static/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg"
-          th:src="@{/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg}"
-          alt="Avatar Pengguna"
-          th:alt="${'Avatar ' + user.name}"
-          class="avatar"
-        />
+        <img src="../static/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg"
+          th:src="@{/image/anders-jilden-cYrMQA7a3Wc-unsplash.jpg}" alt="Avatar Pengguna"
+          th:alt="${'Avatar ' + user.name}" class="avatar" />
         <div class="profile-text">
           <h1 th:text="${user.name}">Nama Pengguna</h1>
           <div class="profile-username" th:text="${'@' + user.username}">@username</div>
@@ -121,34 +114,23 @@
         <div class="form-group">
           <label for="photoUrl">Pilih File Gambar atau URL Gambar</label>
           <input type="file" id="photoFile" accept="image/*" class="form-control file-input-spaced" />
-          <input
-            type="url"
-            id="photoUrl"
-            class="form-control"
-            placeholder="https://images.unsplash.com/..."
-          />
+          <input type="url" id="photoUrl" class="form-control" placeholder="https://images.unsplash.com/..." />
         </div>
 
         <div class="form-group">
           <label for="photoDesc">Deskripsi Gambar (Maks. 120 karakter)</label>
-          <input
-            type="text"
-            id="photoDesc"
-            class="form-control"
-            maxlength="120"
-            required
-          />
+          <input type="text" id="photoDesc" class="form-control" maxlength="120" required />
           <div class="char-counter"><span id="charCount">0</span>/120 karakter</div>
         </div>
 
         <div class="form-group">
           <label>Pilih Tag (bisa lebih dari satu)</label>
           <div class="tag-checkbox-group" id="tagCheckboxes">
-            <label class="tag-pill"><input type="checkbox" value="sunset" /> sunset</label>
-            <label class="tag-pill"><input type="checkbox" value="vacation" /> vacation</label>
-            <label class="tag-pill"><input type="checkbox" value="city" /> city</label>
-            <label class="tag-pill"><input type="checkbox" value="architecture" /> architecture</label>
-            <label class="tag-pill"><input type="checkbox" value="nature" /> nature</label>
+            <label class="tag-pill" th:each="t : ${allTags}">
+              <input type="checkbox" th:value="${t}" />
+              <span th:text="${t}"></span>
+            </label>
+            <p th:if="${#lists.isEmpty(allTags)}">Belum ada tag. Minta admin menambahkan tag terlebih dahulu.</p>
           </div>
         </div>
 
@@ -160,10 +142,11 @@
     </div>
   </div>
   <script th:inline="javascript">
-    window.INITIAL_PHOTOS = /*[[${photos}]]*/ [];
+    window.INITIAL_PHOTOS = /*[[${photos}]]*/[];
     window.CURRENT_USER_ID = /*[[${user.idUser}]]*/ null;
     window.CURRENT_USERNAME = /*[[${user.username}]]*/ "";
   </script>
   <script th:src="@{/js/profilPengguna.js}" src="../static/js/profilPengguna.js"></script>
 </body>
+
 </html>

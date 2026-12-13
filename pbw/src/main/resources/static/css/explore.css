@@ -247,13 +247,17 @@ a {
 
 .tag-panel {
     display: none;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 6px;
     position: absolute;
     top: calc(100% + 8px);
     left: 56px;
     z-index: 15;
+    width: min(360px, calc(100vw - 40px));
+    max-height: 320px;
+    overflow-y: auto;
+    overflow-x: hidden;
     padding: 12px 14px;
     background-color: #ffffff;
     border: 1px solid #cbd6dd;
@@ -262,17 +266,33 @@ a {
 }
 
 .tag-panel.show {
+    display: grid;
+}
+
+.tag-panel-actions {
+    grid-column: 1 / -1;
     display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.tag-option span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .tag-option {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 6px;
+    width: 100%;
     font-size: 12px;
     color: #131B2B;
     cursor: pointer;
-    padding: 4px 8px;
+    padding: 6px 8px;
     border-radius: 6px;
     background-color: #f4f7f8;
 }
@@ -291,6 +311,11 @@ a {
 
 .btn-terapkan-tag:hover {
     background-color: #314e63;
+}
+
+.btn-terapkan-tag,
+.reset-tag {
+    align-self: flex-end;
 }
 
 /* Urutkan */
